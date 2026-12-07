@@ -1,5 +1,6 @@
 import {data} from "../assets/data/data.js";
 import {addClassElement, getQueryParameter, removeClassElement} from "../utils/helper.js";
+import {findGuest} from "../services/guestService.js";
 
 export const welcome = () => {
     const welcomeElement = document.querySelector('.welcome');
@@ -19,16 +20,20 @@ export const welcome = () => {
             </figcaption>`;
     };
 
-    const generateParameterContent = () => {
+    const generateParameterContent = async () => {
         const name = document.querySelector('#name');
         const params = getQueryParameter('to');
+        const guest = params && await findGuest(params).catch(() => null);
 
-        if (params) {
-            weddingToElement.innerHTML = `Kepada Yth Bapak/Ibu/Saudara/i<br><span>${params}</span>`;
-            name.value = params;
-        } else {
-            weddingToElement.innerHTML = `Kepada Yth Bapak/Ibu/Saudara/i<br><span>Teman-teman semua</span>`;
+        if (!guest) {
+            weddingToElement.innerHTML = `Mohon maaf, undangan tidak ditemukan<br><span>Silakan hubungi mempelai</span>`;
+            openWeddingButton.remove();
+            return;
         }
+
+        weddingToElement.innerHTML = `Kepada Yth Bapak/Ibu/Saudara/i<br><span>${guest}</span>`;
+        name.value = guest;
+        openWeddingButton.disabled = false;
     }
 
     const initialAudio = () => {
@@ -73,6 +78,7 @@ export const welcome = () => {
 
     const initializeWelcome = () => {
         figureElement.innerHTML = generateFigureContent(data.bride);
+        openWeddingButton.disabled = true;
         generateParameterContent();
         addClassElement(welcomeElement, 'active');
     }

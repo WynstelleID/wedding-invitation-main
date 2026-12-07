@@ -2,6 +2,7 @@
 
 - **Data Storage**: Uses Google Sheets API for storing and managing invitation data.
 - **Responsive Design**: Optimized for various screen sizes.
+- **Guest List**: Only guests listed in the `guests` sheet of your Google Sheets file can open the invitation.
 
 ## Tech Stack
 
@@ -17,14 +18,12 @@
 
 - **Details**: Update the names of the bride and groom, the wedding date and time, and the venue address.
 - **Links**:
-
   - **Calendar**: Provide the URL for a Google Calendar event. Create an event, add the title and description, then
     save it. Click "Share" to get the shareable link.
 
   ![Event Creation](src/assets/images/readme1.png)
   ![Event Sharing](src/assets/images/readme2.png)
   ![Share Link](src/assets/images/readme3.png)
-
   - **Map**: Include the URL to the location on Google Maps.
 
 - **Gallery**: You may include more than 5 images; just ensure they are optimized for web use.
@@ -40,15 +39,47 @@
    ![Spreadsheet Table](src/assets/images/readme5.png)
    The table consists of (id, name, status, message, date, color)
 
-3. **Add Google Apps Script**:
+   Add a second sheet named `guests` for the guest list. Put one guest name per row in **column A**. Row 1 is the header and is ignored. See [Guest List](#guest-list) below.
 
+3. **Add Google Apps Script**:
    - Open the Google Sheets file, go to Extensions > Apps Script, and add the following code:
 
    ```javascript
    const SHEET_NAME = "comentar";
+   const GUEST_SHEET_NAME = "guests";
 
-   const doGet = () => {
+   const normalize = (name) =>
+     String(name).trim().replace(/\s+/g, " ").toLowerCase();
+
+   const findGuest = (name) => {
+     const sheet =
+       SpreadsheetApp.getActiveSpreadsheet().getSheetByName(GUEST_SHEET_NAME);
+
+     if (!sheet) {
+       throw new Error(`Sheet "${GUEST_SHEET_NAME}" not found`);
+     }
+
+     const [, ...rows] = sheet.getDataRange().getValues();
+     const match = rows.find(
+       ([guest]) => guest && normalize(guest) === normalize(name),
+     );
+
+     return match ? String(match[0]) : null;
+   };
+
+   const doGet = (e) => {
      try {
+       if ("to" in e.parameter) {
+         const response = {
+           status: 200,
+           guest: findGuest(e.parameter.to),
+         };
+
+         return ContentService.createTextOutput(
+           JSON.stringify(response),
+         ).setMimeType(ContentService.MimeType.JSON);
+       }
+
        const sheet =
          SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
        const [, ...data] = sheet.getDataRange().getValues();
@@ -61,7 +92,7 @@
            message,
            date,
            color,
-         })
+         }),
        );
 
        const response = {
@@ -71,7 +102,7 @@
        };
 
        return ContentService.createTextOutput(
-         JSON.stringify(response)
+         JSON.stringify(response),
        ).setMimeType(ContentService.MimeType.JSON);
      } catch (error) {
        const errorMessage = {
@@ -80,7 +111,7 @@
        };
 
        return ContentService.createTextOutput(
-         JSON.stringify(errorMessage)
+         JSON.stringify(errorMessage),
        ).setMimeType(ContentService.MimeType.JSON);
      }
    };
@@ -88,7 +119,7 @@
    const doPost = (e) => {
      try {
        const { id, name, status, message, date, color } = JSON.parse(
-         e.postData.contents
+         e.postData.contents,
        );
        const sheet =
          SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
@@ -105,7 +136,7 @@
        };
 
        return ContentService.createTextOutput(
-         JSON.stringify(response)
+         JSON.stringify(response),
        ).setMimeType(ContentService.MimeType.JSON);
      } catch (error) {
        const errorMessage = {
@@ -114,7 +145,7 @@
        };
 
        return ContentService.createTextOutput(
-         JSON.stringify(errorMessage)
+         JSON.stringify(errorMessage),
        ).setMimeType(ContentService.MimeType.JSON);
      }
    };
@@ -128,14 +159,39 @@
 ![Deployment Settings](src/assets/images/readme7.png)
 ![Deployment Setup](src/assets/images/readme6.png)
 
-Copy the provided URL. If you encounter errors, redeploy as cross-origin issues may occur on the first attempt.
+Copy the provided URL into `api` in `data.js`. If you encounter errors, redeploy as cross-origin issues may occur on the first attempt.
+
+> **Updating an existing script?** After pasting the new code, go to Deploy > Manage deployments, click the pencil icon, choose **New version** and deploy. This keeps the same URL. Using "New deployment" instead creates a new URL that you would need to copy into `data.js` again.
+
+### Guest List
+
+Only invited guests can open the invitation. If a visitor changes the name in the URL to someone not on the list, or opens the link without a name, they see **"Mohon maaf, undangan tidak ditemukan"** and the **Buka Undangan** button is hidden.
+
+1. **Fill the `guests` sheet** in the same Google Sheets file. Put one guest name per row in **column A**. Row 1 is the header.
+
+   | A               |
+   | --------------- |
+   | Nama            |
+   | Budi Santoso    |
+   | Siti Aminah     |
+   | Dandi Setiyawan |
+
+   Already have an Excel list? Open the `guests` sheet, go to File > Import > Upload, choose your `.xlsx` file and select **Replace current sheet**.
+
+2. **Share a personal link** with each guest using the `to` parameter. Use `%20` or `+` for spaces:
+
+   ```
+   https://your-site.vercel.app/?to=Budi%20Santoso
+   ```
+
+   Matching ignores upper/lower case and extra spaces, so `?to=budi  santoso` also works. The name shown on the invitation and pre-filled in the wishes form is taken from the sheet.
+
+3. **Add guests any time.** Changes in the sheet go live immediately, with no redeploy. To let your partner or family add their own guests, share the spreadsheet with them as **Editor**.
+
+> **Note:** The guest list stays private. The site only asks the Apps Script whether one name is invited. Anyone who knows an invited guest's name can still open that guest's invitation.
 
 5. **Navbar Customization**: If you want to change the icons, adjust them as needed. Using the provided icons can
    simplify the process.
-
-## Design Acknowledgment
-
-This project redesigns the wedding invitation from [Dewanakl's GitHub repository](https://github.com/dewanakl). The design inspiration and layout have been adapted and customized to enhance functionality and aesthetics.
 
 ---
 
