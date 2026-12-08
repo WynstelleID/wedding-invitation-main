@@ -1,0 +1,346 @@
+/* Botanical (Garden & Nature): sage & blush, watercolor washes, leaf sprig corners, wreath photo frames. */
+@import url('../_shared/flat-layout.css');
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+[data-theme="botanical"] {
+    --sage: #8a9a5b;
+    --olive: #5d6b3f;
+    --forest: #2f4a3a;
+    --blush: #e8b4a6;
+    --cream: #fbf8f1;
+    --mist: #e9ecdc;
+
+    --primary-font-color: var(--forest);
+    --bg-color: #f3f0e6;
+    --surface: var(--cream);
+    --accent: var(--olive);
+    --on-accent: var(--cream);
+    --muted: var(--sage);
+    --welcome-bg: var(--forest);
+    --welcome-color: var(--cream);
+    --font-body: 'EB Garamond', serif;
+    --font-script: 'Alex Brush', cursive;
+
+    --watercolor:
+        radial-gradient(38rem 24rem at 0% 0%, rgba(232, 180, 166, 0.28), transparent 70%),
+        radial-gradient(34rem 26rem at 100% 100%, rgba(138, 154, 91, 0.22), transparent 70%);
+    --sprig: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cpath d='M8 150 Q30 40 150 10' fill='none' stroke='%235d6b3f' stroke-width='2'/%3E%3Cellipse cx='7.7' cy='113.3' rx='13.4' ry='5.0920000000000005' transform='rotate(-121.4 7.7 113.3)' fill='%235d6b3f' fill-opacity='0.85'/%3E%3Cellipse cx='34.9' cy='102.2' rx='12.9' ry='4.902' transform='rotate(-14.8 34.9 102.2)' fill='%238a9a5b' fill-opacity='0.85'/%3E%3Cellipse cx='28.3' cy='76' rx='12.4' ry='4.712000000000001' transform='rotate(-107.7 28.3 76)' fill='%238a9a5b' fill-opacity='0.85'/%3E%3Cellipse cx='55.7' cy='71.6' rx='11.9' ry='4.522' transform='rotate(-0.4 55.7 71.6)' fill='%235d6b3f' fill-opacity='0.85'/%3E%3Cellipse cx='56.8' cy='45.8' rx='11.4' ry='4.332' transform='rotate(-93.2 56.8 45.8)' fill='%238a9a5b' fill-opacity='0.85'/%3E%3Cellipse cx='83.5' cy='47' rx='10.9' ry='4.142' transform='rotate(13.9 83.5 47)' fill='%238a9a5b' fill-opacity='0.85'/%3E%3Cellipse cx='92.4' cy='22.8' rx='10.4' ry='3.9520000000000004' transform='rotate(-79.5 92.4 22.8)' fill='%235d6b3f' fill-opacity='0.85'/%3E%3Cellipse cx='118.8' cy='27.8' rx='9.9' ry='3.762' transform='rotate(26.6 118.8 27.8)' fill='%238a9a5b' fill-opacity='0.85'/%3E%3Cellipse cx='135' cy='6.6' rx='9.399999999999999' ry='3.5719999999999996' transform='rotate(-68 135 6.6)' fill='%238a9a5b' fill-opacity='0.85'/%3E%3Ccircle cx='42.5' cy='89.2' r='3.2' fill='%23e8b4a6'/%3E%3Ccircle cx='47.5' cy='84.2' r='2.4' fill='%23e8b4a6'/%3E%3Ccircle cx='85.7' cy='47.6' r='3.2' fill='%23e8b4a6'/%3E%3Ccircle cx='90.7' cy='42.6' r='2.4' fill='%23e8b4a6'/%3E%3C/svg%3E");
+    --wreath: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cellipse cx='184' cy='100' rx='11' ry='4.2' transform='rotate(55 184 100)' fill='%235d6b3f' fill-opacity='0.9'/%3E%3Cellipse cx='190' cy='119.1' rx='11' ry='4.2' transform='rotate(137 190 119.1)' fill='%238a9a5b' fill-opacity='0.9'/%3E%3Cellipse cx='176.7' cy='134.2' rx='11' ry='4.2' transform='rotate(79 176.7 134.2)' fill='%238a9a5b' fill-opacity='0.9'/%3E%3Cellipse cx='174.4' cy='154.1' rx='11' ry='4.2' transform='rotate(161 174.4 154.1)' fill='%235d6b3f' fill-opacity='0.9'/%3E%3Cellipse cx='156.2' cy='162.4' rx='11' ry='4.2' transform='rotate(103 156.2 162.4)' fill='%238a9a5b' fill-opacity='0.9'/%3E%3Cellipse cx='146' cy='179.7' rx='11' ry='4.2' transform='rotate(185 146 179.7)' fill='%238a9a5b' fill-opacity='0.9'/%3E%3Cellipse cx='126' cy='179.9' rx='11' ry='4.2' transform='rotate(127 126 179.9)' fill='%235d6b3f' fill-opacity='0.9'/%3E%3Cellipse cx='109.6' cy='191.5' rx='11' ry='4.2' transform='rotate(209 109.6 191.5)' fill='%238a9a5b' fill-opacity='0.9'/%3E%3Cellipse cx='91.2' cy='183.5' rx='11' ry='4.2' transform='rotate(151 91.2 183.5)' fill='%238a9a5b' fill-opacity='0.9'/%3E%3Cellipse cx='71.6' cy='187.5' rx='11' ry='4.2' transform='rotate(233 71.6 187.5)' fill='%235d6b3f' fill-opacity='0.9'/%3E%3Cellipse cx='58' cy='172.7' rx='11' ry='4.2' transform='rotate(175 58 172.7)' fill='%238a9a5b' fill-opacity='0.9'/%3E%3Cellipse cx='38.4' cy='168.4' rx='11' ry='4.2' transform='rotate(257 38.4 168.4)' fill='%238a9a5b' fill-opacity='0.9'/%3E%3Cellipse cx='32' cy='149.4' rx='11' ry='4.2' transform='rotate(199 32 149.4)' fill='%235d6b3f' fill-opacity='0.9'/%3E%3Cellipse cx='16' cy='137.4' rx='11' ry='4.2' transform='rotate(281 16 137.4)' fill='%238a9a5b' fill-opacity='0.9'/%3E%3Cellipse cx='17.8' cy='117.5' rx='11' ry='4.2' transform='rotate(223 17.8 117.5)' fill='%238a9a5b' fill-opacity='0.9'/%3E%3Cellipse cx='8' cy='100' rx='11' ry='4.2' transform='rotate(305 8 100)' fill='%235d6b3f' fill-opacity='0.9'/%3E%3Cellipse cx='17.8' cy='82.5' rx='11' ry='4.2' transform='rotate(247 17.8 82.5)' fill='%238a9a5b' fill-opacity='0.9'/%3E%3Cellipse cx='16' cy='62.6' rx='11' ry='4.2' transform='rotate(329 16 62.6)' fill='%238a9a5b' fill-opacity='0.9'/%3E%3Cellipse cx='32' cy='50.6' rx='11' ry='4.2' transform='rotate(271 32 50.6)' fill='%235d6b3f' fill-opacity='0.9'/%3E%3Cellipse cx='38.4' cy='31.6' rx='11' ry='4.2' transform='rotate(353 38.4 31.6)' fill='%238a9a5b' fill-opacity='0.9'/%3E%3Cellipse cx='58' cy='27.3' rx='11' ry='4.2' transform='rotate(295 58 27.3)' fill='%238a9a5b' fill-opacity='0.9'/%3E%3Cellipse cx='71.6' cy='12.5' rx='11' ry='4.2' transform='rotate(377 71.6 12.5)' fill='%235d6b3f' fill-opacity='0.9'/%3E%3Cellipse cx='91.2' cy='16.5' rx='11' ry='4.2' transform='rotate(319 91.2 16.5)' fill='%238a9a5b' fill-opacity='0.9'/%3E%3Cellipse cx='109.6' cy='8.5' rx='11' ry='4.2' transform='rotate(401 109.6 8.5)' fill='%238a9a5b' fill-opacity='0.9'/%3E%3Cellipse cx='126' cy='20.1' rx='11' ry='4.2' transform='rotate(343 126 20.1)' fill='%235d6b3f' fill-opacity='0.9'/%3E%3Cellipse cx='146' cy='20.3' rx='11' ry='4.2' transform='rotate(425 146 20.3)' fill='%238a9a5b' fill-opacity='0.9'/%3E%3Cellipse cx='156.2' cy='37.6' rx='11' ry='4.2' transform='rotate(367 156.2 37.6)' fill='%238a9a5b' fill-opacity='0.9'/%3E%3Cellipse cx='174.4' cy='45.9' rx='11' ry='4.2' transform='rotate(449 174.4 45.9)' fill='%235d6b3f' fill-opacity='0.9'/%3E%3Cellipse cx='176.7' cy='65.8' rx='11' ry='4.2' transform='rotate(391 176.7 65.8)' fill='%238a9a5b' fill-opacity='0.9'/%3E%3Cellipse cx='190' cy='80.9' rx='11' ry='4.2' transform='rotate(473 190 80.9)' fill='%238a9a5b' fill-opacity='0.9'/%3E%3Ccircle cx='174.9' cy='157.9' r='4.5' fill='%23e8b4a6'/%3E%3Ccircle cx='170.8' cy='163.6' r='4.5' fill='%23e8b4a6'/%3E%3Ccircle cx='164.1' cy='161.4' r='4.5' fill='%23e8b4a6'/%3E%3Ccircle cx='164.1' cy='154.3' r='4.5' fill='%23e8b4a6'/%3E%3Ccircle cx='170.8' cy='152.1' r='4.5' fill='%23e8b4a6'/%3E%3Ccircle cx='168.94399988070802' cy='157.85088487178854' r='3' fill='%23d4a373'/%3E%3Ccircle cx='37.1' cy='157.9' r='4.5' fill='%23e8b4a6'/%3E%3Ccircle cx='32.9' cy='163.6' r='4.5' fill='%23e8b4a6'/%3E%3Ccircle cx='26.2' cy='161.4' r='4.5' fill='%23e8b4a6'/%3E%3Ccircle cx='26.2' cy='154.3' r='4.5' fill='%23e8b4a6'/%3E%3Ccircle cx='32.9' cy='152.1' r='4.5' fill='%23e8b4a6'/%3E%3Ccircle cx='31.056000119291994' cy='157.85088487178854' r='3' fill='%23d4a373'/%3E%3Ccircle cx='37.1' cy='42.1' r='4.5' fill='%23e8b4a6'/%3E%3Ccircle cx='32.9' cy='47.9' r='4.5' fill='%23e8b4a6'/%3E%3Ccircle cx='26.2' cy='45.7' r='4.5' fill='%23e8b4a6'/%3E%3Ccircle cx='26.2' cy='38.6' r='4.5' fill='%23e8b4a6'/%3E%3Ccircle cx='32.9' cy='36.4' r='4.5' fill='%23e8b4a6'/%3E%3Ccircle cx='31.05600011929198' cy='42.14911512821147' r='3' fill='%23d4a373'/%3E%3Ccircle cx='174.9' cy='42.1' r='4.5' fill='%23e8b4a6'/%3E%3Ccircle cx='170.8' cy='47.9' r='4.5' fill='%23e8b4a6'/%3E%3Ccircle cx='164.1' cy='45.7' r='4.5' fill='%23e8b4a6'/%3E%3Ccircle cx='164.1' cy='38.6' r='4.5' fill='%23e8b4a6'/%3E%3Ccircle cx='170.8' cy='36.4' r='4.5' fill='%23e8b4a6'/%3E%3Ccircle cx='168.94399988070802' cy='42.149115128211434' r='3' fill='%23d4a373'/%3E%3C/svg%3E");
+    --divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='24' viewBox='0 0 160 24'%3E%3Cpath d='M10 12 H150' stroke='%235d6b3f' stroke-width='1.2'/%3E%3Cellipse cx='30' cy='8' rx='7' ry='2.8' transform='rotate(-30 30 8)' fill='%238a9a5b' fill-opacity='1'/%3E%3Cellipse cx='36' cy='16' rx='7' ry='2.8' transform='rotate(30 36 16)' fill='%238a9a5b' fill-opacity='1'/%3E%3Cellipse cx='130' cy='8' rx='7' ry='2.8' transform='rotate(30 130 8)' fill='%238a9a5b' fill-opacity='1'/%3E%3Cellipse cx='124' cy='16' rx='7' ry='2.8' transform='rotate(-30 124 16)' fill='%238a9a5b' fill-opacity='1'/%3E%3Cellipse cx='46' cy='8' rx='7' ry='2.8' transform='rotate(-30 46 8)' fill='%238a9a5b' fill-opacity='1'/%3E%3Cellipse cx='52' cy='16' rx='7' ry='2.8' transform='rotate(30 52 16)' fill='%238a9a5b' fill-opacity='1'/%3E%3Cellipse cx='114' cy='8' rx='7' ry='2.8' transform='rotate(30 114 8)' fill='%238a9a5b' fill-opacity='1'/%3E%3Cellipse cx='108' cy='16' rx='7' ry='2.8' transform='rotate(-30 108 16)' fill='%238a9a5b' fill-opacity='1'/%3E%3Cellipse cx='62' cy='8' rx='7' ry='2.8' transform='rotate(-30 62 8)' fill='%238a9a5b' fill-opacity='1'/%3E%3Cellipse cx='68' cy='16' rx='7' ry='2.8' transform='rotate(30 68 16)' fill='%238a9a5b' fill-opacity='1'/%3E%3Cellipse cx='98' cy='8' rx='7' ry='2.8' transform='rotate(30 98 8)' fill='%238a9a5b' fill-opacity='1'/%3E%3Cellipse cx='92' cy='16' rx='7' ry='2.8' transform='rotate(-30 92 16)' fill='%238a9a5b' fill-opacity='1'/%3E%3Ccircle cx='85' cy='12' r='3.8' fill='%23e8b4a6'/%3E%3Ccircle cx='81.5' cy='16.8' r='3.8' fill='%23e8b4a6'/%3E%3Ccircle cx='76' cy='14.9' r='3.8' fill='%23e8b4a6'/%3E%3Ccircle cx='76' cy='9.1' r='3.8' fill='%23e8b4a6'/%3E%3Ccircle cx='81.5' cy='7.2' r='3.8' fill='%23e8b4a6'/%3E%3Ccircle cx='80' cy='12' r='2.5' fill='%23d4a373'/%3E%3C/svg%3E");
+}
+
+[data-theme="botanical"] body {
+    font-size: 1.08rem;
+}
+
+[data-theme="botanical"] .home,
+[data-theme="botanical"] .bride,
+[data-theme="botanical"] .time,
+[data-theme="botanical"] .wishas {
+    background-color: var(--surface);
+    background-image: var(--watercolor);
+}
+
+[data-theme="botanical"] .galeri {
+    background-color: var(--bg-color);
+}
+
+/* leaf sprigs in section corners */
+[data-theme="botanical"] .welcome::before,
+[data-theme="botanical"] .welcome::after,
+[data-theme="botanical"] .home::before,
+[data-theme="botanical"] .home::after,
+[data-theme="botanical"] .bride::before,
+[data-theme="botanical"] .time::before,
+[data-theme="botanical"] .wishas::before,
+[data-theme="botanical"] .wishas::after {
+    content: '';
+    position: absolute;
+    width: 8rem;
+    height: 8rem;
+    background: var(--sprig) center / contain no-repeat;
+    pointer-events: none;
+}
+
+[data-theme="botanical"] .welcome::before,
+[data-theme="botanical"] .home::before,
+[data-theme="botanical"] .time::before {
+    top: 0;
+    left: 0;
+}
+
+[data-theme="botanical"] .welcome::after,
+[data-theme="botanical"] .home::after {
+    right: 0;
+    bottom: 0;
+    transform: rotate(180deg);
+}
+
+[data-theme="botanical"] .bride::before,
+[data-theme="botanical"] .wishas::before {
+    top: 0;
+    right: 0;
+    transform: scaleX(-1);
+}
+
+[data-theme="botanical"] .wishas::after {
+    left: 0;
+    bottom: 0;
+    transform: scaleY(-1);
+}
+
+/* titles */
+[data-theme="botanical"] .bride h3,
+[data-theme="botanical"] .hadist h2,
+[data-theme="botanical"] .time h2,
+[data-theme="botanical"] .galeri .container h2,
+[data-theme="botanical"] .galeri div:nth-of-type(2) h2,
+[data-theme="botanical"] .wishas div:nth-of-type(1) h2,
+[data-theme="botanical"] .wishas div:nth-of-type(2) h2 {
+    font-family: var(--font-script);
+    font-size: 3rem;
+    line-height: 1.15;
+    color: var(--forest);
+}
+
+[data-theme="botanical"] .bride h3::after,
+[data-theme="botanical"] .hadist h2::after,
+[data-theme="botanical"] .time h2::after,
+[data-theme="botanical"] .galeri .container h2::after,
+[data-theme="botanical"] .wishas div:nth-of-type(1) h2::after,
+[data-theme="botanical"] .wishas div:nth-of-type(2) h2::after {
+    content: '';
+    display: block;
+    width: 160px;
+    height: 24px;
+    margin: 0.6rem auto 0;
+    background: var(--divider) center / contain no-repeat;
+}
+
+[data-theme="botanical"] .welcome h2,
+[data-theme="botanical"] .home h2 {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+}
+
+/* round photos inside a leaf wreath */
+[data-theme="botanical"] .welcome figure img,
+[data-theme="botanical"] .home figure img,
+[data-theme="botanical"] .bride .bride_couple li figure img {
+    width: 15rem;
+    height: 15rem;
+    padding: 1.7rem;
+    border: none;
+    border-radius: 50%;
+    box-shadow: none;
+    background: var(--wreath) center / contain no-repeat;
+}
+
+[data-theme="botanical"] .welcome figure figcaption,
+[data-theme="botanical"] .home figure figcaption,
+[data-theme="botanical"] .bride .bride_couple li figure figcaption {
+    font-family: var(--font-script);
+    font-size: 3rem;
+    line-height: 1.15;
+}
+
+[data-theme="botanical"] .bride .bride_couple span {
+    color: var(--sage);
+}
+
+[data-theme="botanical"] .welcome {
+    background-image:
+        radial-gradient(30rem 20rem at 50% 0%, rgba(138, 154, 91, 0.35), transparent 70%),
+        radial-gradient(26rem 18rem at 50% 100%, rgba(232, 180, 166, 0.18), transparent 70%);
+}
+
+[data-theme="botanical"] .welcome p span {
+    font-family: var(--font-script);
+    font-size: 2.4rem;
+}
+
+/* buttons */
+[data-theme="botanical"] .home a,
+[data-theme="botanical"] .time a,
+[data-theme="botanical"] .wishas div:nth-of-type(2) > form button {
+    border-radius: 999px;
+    padding: 0.6rem 1.6rem;
+}
+
+[data-theme="botanical"] .welcome button,
+[data-theme="botanical"] .galeri .container button:nth-of-type(3),
+[data-theme="botanical"] .wishas div:nth-of-type(1) > div figure button {
+    border: 1px solid var(--sage);
+    border-radius: 999px;
+    padding: 0.6rem 1.6rem;
+}
+
+[data-theme="botanical"] .welcome button {
+    background-color: var(--cream);
+    color: var(--forest);
+}
+
+/* countdown in soft circles */
+[data-theme="botanical"] .home .home-time div {
+    width: 3.6rem;
+    height: 3.6rem;
+    border: 1px solid var(--sage);
+    border-radius: 50%;
+    background-color: rgba(251, 248, 241, 0.8);
+}
+
+[data-theme="botanical"] .home .home-time div p {
+    font-size: 1rem;
+}
+
+/* hadist */
+[data-theme="botanical"] .hadist {
+    background-color: var(--mist);
+}
+
+[data-theme="botanical"] .hadist p {
+    max-width: 40rem;
+    margin: 0 auto;
+    font-style: italic;
+}
+
+[data-theme="botanical"] .hadist p span {
+    font-style: normal;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    color: var(--olive);
+}
+
+/* soft rounded cards */
+[data-theme="botanical"] .time div:nth-of-type(1) div,
+[data-theme="botanical"] .time div:nth-of-type(1) div:nth-of-type(2),
+[data-theme="botanical"] .galeri .container,
+[data-theme="botanical"] .wishas div:nth-of-type(1) > div figure,
+[data-theme="botanical"] .wishas > div:nth-of-type(2),
+[data-theme="botanical"] .wishas > div:nth-of-type(3) {
+    background-color: rgba(251, 248, 241, 0.85);
+    border: 1px solid rgba(138, 154, 91, 0.45);
+    border-radius: 1.6rem;
+    box-shadow: 0 10px 30px rgba(47, 74, 58, 0.08);
+}
+
+[data-theme="botanical"] .time div:nth-of-type(1) div h3 {
+    font-family: var(--font-script);
+    font-size: 2.6rem;
+    color: var(--olive);
+}
+
+[data-theme="botanical"] .galeri .container figure img {
+    border-radius: 1.2rem;
+}
+
+[data-theme="botanical"] .wishas div:nth-of-type(2) > form input,
+[data-theme="botanical"] .wishas div:nth-of-type(2) > form select,
+[data-theme="botanical"] .wishas div:nth-of-type(2) > form textarea {
+    border-color: rgba(138, 154, 91, 0.6);
+    border-radius: 0.8rem;
+    font-size: 1rem;
+}
+
+[data-theme="botanical"] .wishas hr {
+    border: none;
+    border-top: 1px solid rgba(138, 154, 91, 0.45);
+}
+
+[data-theme="botanical"] .wishas div:nth-of-type(3) .button-grup {
+    border-color: var(--sage);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+/* footer, navbar */
+[data-theme="botanical"] footer {
+    background-color: var(--forest);
+    color: var(--cream);
+}
+
+[data-theme="botanical"] footer > div {
+    border-top-color: var(--sage);
+}
+
+[data-theme="botanical"] footer > div a {
+    color: var(--cream);
+}
+
+[data-theme="botanical"] header nav {
+    background-color: var(--cream);
+    border-top: 1px solid rgba(138, 154, 91, 0.45);
+}
+
+/* desktop: zig-zag couple, photo beside the text */
+@media screen and (min-width: 769px) {
+    [data-theme="botanical"] .welcome::before,
+    [data-theme="botanical"] .welcome::after,
+    [data-theme="botanical"] .home::before,
+    [data-theme="botanical"] .home::after,
+    [data-theme="botanical"] .bride::before,
+    [data-theme="botanical"] .time::before,
+    [data-theme="botanical"] .wishas::before,
+    [data-theme="botanical"] .wishas::after {
+        width: 13rem;
+        height: 13rem;
+    }
+
+    [data-theme="botanical"] .bride .bride_couple ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+        max-width: 46rem;
+        margin: 0 auto;
+    }
+
+    [data-theme="botanical"] .bride .bride_couple li {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 15rem 1fr;
+        column-gap: 2.6rem;
+        align-items: center;
+        text-align: left;
+    }
+
+    [data-theme="botanical"] .bride .bride_couple li figure {
+        display: contents;
+    }
+
+    [data-theme="botanical"] .bride .bride_couple li figure img {
+        grid-row: 1 / span 2;
+    }
+
+    [data-theme="botanical"] .bride .bride_couple li figure figcaption {
+        align-self: end;
+        margin: 0;
+    }
+
+    [data-theme="botanical"] .bride .bride_couple li p {
+        align-self: start;
+    }
+
+    [data-theme="botanical"] .bride .bride_couple li:nth-child(2) {
+        grid-template-columns: 1fr 15rem;
+        text-align: right;
+    }
+
+    [data-theme="botanical"] .bride .bride_couple li:nth-child(2) figure img {
+        grid-column: 2;
+    }
+
+    [data-theme="botanical"] .bride .bride_couple li:nth-child(2) figcaption,
+    [data-theme="botanical"] .bride .bride_couple li:nth-child(2) p {
+        grid-column: 1;
+    }
+
+    [data-theme="botanical"] .bride .bride_couple span {
+        position: static;
+        grid-column: 1 / -1;
+        text-align: center;
+        margin-top: 1rem;
+    }
+}

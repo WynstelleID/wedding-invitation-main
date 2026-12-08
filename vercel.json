@@ -20,6 +20,10 @@
     {
       "src": "src/assets/**",
       "use": "@vercel/static"
+    },
+    {
+      "src": "src/themes/**",
+      "use": "@vercel/static"
     }
   ],
   "routes": [

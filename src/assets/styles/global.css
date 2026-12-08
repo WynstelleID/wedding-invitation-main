@@ -1,17 +1,28 @@
 :root {
-    --primary-font-color: '#212529';
+    --primary-font-color: #212529;
     --bg-color: #f8f9fa;
+    --surface: #fff;
+    --accent: #000;
+    --on-accent: #fff;
+    --muted: #908d8d;
+    --welcome-bg: #212529;
+    --welcome-color: #fff;
 
     --fontSize-heading-lg: 3rem;
     --fontSize-heading-base: 2.8rem;
     --fontSize-text-base: 1rem;
 
-    --sacramento: Sacramento, cursive;
+    --font-body: 'Josefin Sans', sans-serif;
+    --font-script: Sacramento, cursive;
     --arabic: 'Noto Naskh Arabic', serif;
 
     --shadow-md: 0 0 10px rgba(0, 0, 0, 0.3);
 
     --transition-small: all .3s ease;
+}
+
+html:not([data-theme]) body {
+    visibility: hidden;
 }
 
 html {
@@ -28,8 +39,9 @@ html {
 }
 
 body {
-    font-family: 'Josefin Sans', sans-serif;
+    font-family: var(--font-body);
     color: var(--primary-font-color);
+    background-color: var(--surface);
     overflow-y: hidden;
 }
 
@@ -45,13 +57,21 @@ p {
     line-height: 1.7rem;
 }
 
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+section > svg path {
+    fill: var(--bg-color);
+}
+
 .audio button {
     width: 2rem;
     height: 2rem;
     border-radius: 50%;
     border: none;
-    background-color: #fff;
-    color: #000;
+    background-color: var(--surface);
+    color: var(--accent);
     font-size: 1.2rem;
     display: flex;
     align-items: center;

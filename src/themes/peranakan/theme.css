@@ -1,0 +1,379 @@
+/* Peranakan / Chinese: red & gold, double happiness, coin lattice, red lanterns, moon-gate photos, cloud scrolls. */
+@import url('../_shared/flat-layout.css');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+
+[data-theme="peranakan"] {
+    --red: #b3202a;
+    --deep: #7a1018;
+    --gold: #d9a441;
+    --gold-soft: #f1d08a;
+    --jade: #2f7d6d;
+    --cream: #fff6e6;
+    --ivory: #fffaf0;
+
+    --primary-font-color: #4a1d16;
+    --bg-color: var(--cream);
+    --surface: var(--ivory);
+    --accent: var(--red);
+    --on-accent: var(--cream);
+    --muted: var(--gold);
+    --welcome-bg: var(--red);
+    --welcome-color: var(--cream);
+    --font-body: 'Lora', serif;
+    --font-script: 'Cinzel Decorative', serif;
+
+    --coin-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23d9a441' stroke-opacity='0.28' stroke-width='1.2'%3E%3Ccircle cx='0' cy='0' r='20'/%3E%3Ccircle cx='40' cy='0' r='20'/%3E%3Ccircle cx='0' cy='40' r='20'/%3E%3Ccircle cx='40' cy='40' r='20'/%3E%3Ccircle cx='20' cy='20' r='20'/%3E%3C/g%3E%3C/svg%3E");
+    --coin-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23d9a441' stroke-opacity='0.2' stroke-width='1.2'%3E%3Ccircle cx='0' cy='0' r='20'/%3E%3Ccircle cx='40' cy='0' r='20'/%3E%3Ccircle cx='0' cy='40' r='20'/%3E%3Ccircle cx='40' cy='40' r='20'/%3E%3Ccircle cx='20' cy='20' r='20'/%3E%3C/g%3E%3C/svg%3E");
+    --lantern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='126' viewBox='0 0 60 126'%3E%3Cpath d='M30 0 V22' stroke='%23d9a441' stroke-width='1.6'/%3E%3Cellipse cx='30' cy='56' rx='26' ry='28' fill='%23b3202a' stroke='%237a1018' stroke-width='1.4'/%3E%3Cg fill='none' stroke='%237a1018' stroke-opacity='.6' stroke-width='1.2'%3E%3Cellipse cx='30' cy='56' rx='14' ry='28'/%3E%3Cpath d='M30 28 V84'/%3E%3C/g%3E%3Crect x='18' y='22' width='24' height='7' rx='2' fill='%23d9a441'/%3E%3Crect x='18' y='82' width='24' height='7' rx='2' fill='%23d9a441'/%3E%3Cpath d='M24 89 V116 M30 89 V122 M36 89 V116' stroke='%23d9a441' stroke-width='1.6'/%3E%3C/svg%3E");
+    --divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='24' viewBox='0 0 160 24'%3E%3Cpath d='M2 12 H44 M116 12 H158' stroke='%23d9a441' stroke-width='1.2'/%3E%3Cpath d='M46 17 H66 A5 5 0 0 0 66 7 A6 6 0 0 0 55 5 A5 5 0 0 0 46 9 A4 4 0 0 0 46 17Z' fill='none' stroke='%23d9a441' stroke-width='1.3'/%3E%3Cpath d='M58 12 a2.5 2.5 0 1 1 3 -2' fill='none' stroke='%23d9a441' stroke-width='1.1'/%3E%3Cg transform='matrix(-1 0 0 1 160 0)'%3E%3Cpath d='M46 17 H66 A5 5 0 0 0 66 7 A6 6 0 0 0 55 5 A5 5 0 0 0 46 9 A4 4 0 0 0 46 17Z' fill='none' stroke='%23d9a441' stroke-width='1.3'/%3E%3Cpath d='M58 12 a2.5 2.5 0 1 1 3 -2' fill='none' stroke='%23d9a441' stroke-width='1.1'/%3E%3C/g%3E%3Cpath d='M80 4 L88 12 L80 20 L72 12Z' fill='%23b3202a' stroke='%23d9a441' stroke-width='1.4'/%3E%3C/svg%3E");
+    --corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23d9a441' stroke-width='1.6'%3E%3Cpath d='M3 37 V3 H37'/%3E%3Cpath d='M9 37 V9 H37'/%3E%3Cpath d='M15 30 V15 H30 V22 H22 V30Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+[data-theme="peranakan"] .welcome,
+[data-theme="peranakan"] .hadist,
+[data-theme="peranakan"] footer {
+    background-image: var(--coin-dark);
+}
+
+[data-theme="peranakan"] .home {
+    background-color: var(--cream);
+    background-image: var(--coin-light);
+}
+
+/* red lanterns */
+[data-theme="peranakan"] .welcome::before,
+[data-theme="peranakan"] .welcome::after,
+[data-theme="peranakan"] .home::before,
+[data-theme="peranakan"] .home::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 44px;
+    height: 92px;
+    background: var(--lantern) top center / contain no-repeat;
+    pointer-events: none;
+}
+
+[data-theme="peranakan"] .welcome::before,
+[data-theme="peranakan"] .home::before {
+    left: 10%;
+}
+
+[data-theme="peranakan"] .welcome::after,
+[data-theme="peranakan"] .home::after {
+    right: 10%;
+    top: -18px;
+}
+
+/* double happiness mark */
+[data-theme="peranakan"] .welcome h2::before,
+[data-theme="peranakan"] .home h2::before {
+    content: '囍';
+    display: block;
+    width: 4.2rem;
+    height: 4.2rem;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    outline: 1px solid var(--gold);
+    outline-offset: 3px;
+    font-family: 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif;
+    font-size: 2.4rem;
+    line-height: 4rem;
+    letter-spacing: 0;
+    color: var(--gold);
+    background-color: var(--deep);
+}
+
+[data-theme="peranakan"] .home h2::before {
+    color: var(--gold-soft);
+    background-color: var(--red);
+}
+
+[data-theme="peranakan"] .welcome h2,
+[data-theme="peranakan"] .home h2 {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+}
+
+[data-theme="peranakan"] .home h2 {
+    color: var(--red);
+}
+
+/* titles */
+[data-theme="peranakan"] .bride h3,
+[data-theme="peranakan"] .hadist h2,
+[data-theme="peranakan"] .time h2,
+[data-theme="peranakan"] .galeri .container h2,
+[data-theme="peranakan"] .galeri div:nth-of-type(2) h2,
+[data-theme="peranakan"] .wishas div:nth-of-type(1) h2,
+[data-theme="peranakan"] .wishas div:nth-of-type(2) h2 {
+    font-family: var(--font-script);
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--red);
+}
+
+[data-theme="peranakan"] .bride h3::after,
+[data-theme="peranakan"] .hadist h2::after,
+[data-theme="peranakan"] .time h2::after,
+[data-theme="peranakan"] .galeri .container h2::after,
+[data-theme="peranakan"] .wishas div:nth-of-type(1) h2::after,
+[data-theme="peranakan"] .wishas div:nth-of-type(2) h2::after {
+    content: '';
+    display: block;
+    width: 160px;
+    height: 24px;
+    margin: 0.8rem auto 0;
+    background: var(--divider) center / contain no-repeat;
+}
+
+[data-theme="peranakan"] .bride h2 {
+    color: var(--red);
+}
+
+/* moon-gate photos */
+[data-theme="peranakan"] .welcome figure img,
+[data-theme="peranakan"] .home figure img,
+[data-theme="peranakan"] .bride .bride_couple li figure img {
+    width: 11rem;
+    height: 11rem;
+    border: 5px solid var(--gold);
+    border-radius: 50%;
+    outline: 2px solid var(--gold);
+    outline-offset: 6px;
+    box-shadow: 0 0 0 12px var(--deep);
+    background-color: var(--cream);
+}
+
+[data-theme="peranakan"] .welcome figure,
+[data-theme="peranakan"] .home figure {
+    margin-top: 1.8rem;
+}
+
+[data-theme="peranakan"] .welcome figure figcaption,
+[data-theme="peranakan"] .home figure figcaption,
+[data-theme="peranakan"] .bride .bride_couple li figure figcaption {
+    font-family: var(--font-script);
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-top: 1.8rem;
+}
+
+[data-theme="peranakan"] .welcome figure figcaption {
+    color: var(--gold-soft);
+}
+
+[data-theme="peranakan"] .home figure figcaption,
+[data-theme="peranakan"] .bride .bride_couple li figure figcaption {
+    color: var(--red);
+}
+
+[data-theme="peranakan"] .bride .bride_couple span {
+    font-family: var(--font-script);
+    color: var(--gold);
+}
+
+[data-theme="peranakan"] .welcome p span {
+    font-family: var(--font-script);
+    font-size: 1.4rem;
+    color: var(--gold-soft);
+}
+
+/* buttons */
+[data-theme="peranakan"] .welcome button,
+[data-theme="peranakan"] .home a,
+[data-theme="peranakan"] .time a,
+[data-theme="peranakan"] .wishas div:nth-of-type(2) > form button {
+    background-color: var(--red);
+    color: var(--gold-soft);
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    padding: 0.65rem 1.5rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+[data-theme="peranakan"] .welcome button {
+    background-color: var(--deep);
+}
+
+[data-theme="peranakan"] .welcome button:hover {
+    background-color: var(--gold);
+    color: var(--deep);
+}
+
+[data-theme="peranakan"] .galeri .container button:nth-of-type(3),
+[data-theme="peranakan"] .wishas div:nth-of-type(1) > div figure button {
+    color: var(--red);
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+}
+
+/* countdown: gold coins */
+[data-theme="peranakan"] .home .home-time {
+    margin-top: 1.6rem;
+}
+
+[data-theme="peranakan"] .home .home-time div {
+    width: 3.6rem;
+    height: 3.6rem;
+    border: 3px double var(--deep);
+    border-radius: 50%;
+    background-color: var(--gold);
+}
+
+[data-theme="peranakan"] .home .home-time div p {
+    font-weight: 500;
+    color: var(--deep);
+}
+
+/* hadist: red band */
+[data-theme="peranakan"] .hadist {
+    background-color: var(--red);
+    color: var(--cream);
+    border-top: 3px solid var(--gold);
+    border-bottom: 3px solid var(--gold);
+}
+
+[data-theme="peranakan"] .hadist h2 {
+    color: var(--gold-soft);
+}
+
+[data-theme="peranakan"] .hadist p {
+    max-width: 40rem;
+    margin: 0 auto;
+    font-style: italic;
+}
+
+[data-theme="peranakan"] .hadist p span {
+    font-style: normal;
+    letter-spacing: 0.12em;
+    font-size: 0.85rem;
+    color: var(--gold-soft);
+}
+
+/* lattice-cornered cards */
+[data-theme="peranakan"] .time div:nth-of-type(1) div,
+[data-theme="peranakan"] .time div:nth-of-type(1) div:nth-of-type(2),
+[data-theme="peranakan"] .galeri .container,
+[data-theme="peranakan"] .wishas div:nth-of-type(1) > div figure,
+[data-theme="peranakan"] .wishas > div:nth-of-type(2),
+[data-theme="peranakan"] .wishas > div:nth-of-type(3) {
+    background-color: var(--surface);
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+    box-shadow: none;
+}
+
+[data-theme="peranakan"] .time div:nth-of-type(1) div::before,
+[data-theme="peranakan"] .time div:nth-of-type(1) div::after,
+[data-theme="peranakan"] .wishas > div:nth-of-type(2)::before,
+[data-theme="peranakan"] .wishas > div:nth-of-type(2)::after {
+    content: '';
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    background: var(--corner) center / contain no-repeat;
+}
+
+[data-theme="peranakan"] .time div:nth-of-type(1) div::before,
+[data-theme="peranakan"] .wishas > div:nth-of-type(2)::before {
+    top: 6px;
+    left: 6px;
+}
+
+[data-theme="peranakan"] .time div:nth-of-type(1) div::after,
+[data-theme="peranakan"] .wishas > div:nth-of-type(2)::after {
+    right: 6px;
+    bottom: 6px;
+    transform: rotate(180deg);
+}
+
+[data-theme="peranakan"] .time div:nth-of-type(1) div h3 {
+    font-family: var(--font-script);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--red);
+    margin-bottom: 0.4rem;
+}
+
+[data-theme="peranakan"] .galeri .container {
+    border-radius: 2px;
+}
+
+[data-theme="peranakan"] .galeri .container figure img {
+    border-radius: 2px;
+    border: 1px solid var(--gold);
+}
+
+[data-theme="peranakan"] .wishas div:nth-of-type(2) > form input,
+[data-theme="peranakan"] .wishas div:nth-of-type(2) > form select,
+[data-theme="peranakan"] .wishas div:nth-of-type(2) > form textarea {
+    border-color: var(--gold);
+    border-radius: 2px;
+}
+
+[data-theme="peranakan"] .wishas hr {
+    border: none;
+    border-top: 1px solid var(--gold);
+}
+
+[data-theme="peranakan"] .wishas div:nth-of-type(3) .button-grup {
+    border-color: var(--gold);
+}
+
+/* footer, navbar, audio */
+[data-theme="peranakan"] footer {
+    background-color: var(--deep);
+    color: var(--cream);
+    border-top: 3px solid var(--gold);
+}
+
+[data-theme="peranakan"] footer h2 {
+    color: var(--gold-soft);
+}
+
+[data-theme="peranakan"] footer > div {
+    border-top-color: var(--gold);
+}
+
+[data-theme="peranakan"] footer > div a {
+    color: var(--gold-soft);
+}
+
+[data-theme="peranakan"] header nav {
+    background-color: var(--deep);
+    border-top: 2px solid var(--gold);
+}
+
+[data-theme="peranakan"] header nav a {
+    color: var(--gold-soft);
+}
+
+[data-theme="peranakan"] header nav a:hover {
+    background-color: var(--gold);
+    color: var(--deep);
+}
+
+[data-theme="peranakan"] .audio button {
+    background-color: var(--red);
+    color: var(--gold-soft);
+    border: 1px solid var(--gold);
+}
+
+@media screen and (min-width: 769px) {
+    [data-theme="peranakan"] .welcome::before,
+    [data-theme="peranakan"] .welcome::after,
+    [data-theme="peranakan"] .home::before,
+    [data-theme="peranakan"] .home::after {
+        width: 64px;
+        height: 134px;
+    }
+}

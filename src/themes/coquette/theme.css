@@ -1,0 +1,396 @@
+/* Coquette (Playful & Whimsical): pink gingham, bows, pearl rings, stitched cards, scalloped edges. */
+@import url('../_shared/flat-layout.css');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600&display=swap');
+
+[data-theme="coquette"] {
+    --pink: #f7d6e0;
+    --blush: #fdeef3;
+    --rose: #e58fa8;
+    --deep: #b4436c;
+    --cream: #fff8fa;
+
+    --primary-font-color: #6b2d45;
+    --bg-color: var(--blush);
+    --surface: var(--cream);
+    --accent: var(--deep);
+    --on-accent: var(--cream);
+    --muted: var(--rose);
+    --welcome-bg: var(--pink);
+    --welcome-color: #6b2d45;
+    --font-body: 'Quicksand', sans-serif;
+    --font-script: 'Dancing Script', cursive;
+
+    --gingham:
+        linear-gradient(90deg, rgba(229, 143, 168, 0.14) 50%, transparent 0),
+        linear-gradient(rgba(229, 143, 168, 0.14) 50%, transparent 0);
+    --bow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='72' viewBox='0 0 120 72'%3E%3Cg fill='%23e58fa8' stroke='%23b4436c' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M56 38 L40 68 L49 63 L53 70 L62 42Z'/%3E%3Cpath d='M64 38 L80 68 L71 63 L67 70 L58 42Z'/%3E%3Cpath d='M60 32 C42 4 8 6 10 30 C12 52 42 50 60 36Z'/%3E%3Cpath d='M60 32 C78 4 112 6 110 30 C108 52 78 50 60 36Z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23b4436c' stroke-width='1.2' stroke-opacity='.6'%3E%3Cpath d='M52 32 C40 20 24 20 20 30'/%3E%3Cpath d='M68 32 C80 20 96 20 100 30'/%3E%3C/g%3E%3Cellipse cx='60' cy='34' rx='8' ry='8' fill='%23e58fa8' stroke='%23b4436c' stroke-width='1.6'/%3E%3C/svg%3E");
+    --divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='24' viewBox='0 0 160 24'%3E%3Ccircle cx='12' cy='12' r='2' fill='%23fff' stroke='%23e58fa8'/%3E%3Ccircle cx='24' cy='12' r='2' fill='%23fff' stroke='%23e58fa8'/%3E%3Ccircle cx='36' cy='12' r='2' fill='%23fff' stroke='%23e58fa8'/%3E%3Ccircle cx='48' cy='12' r='2' fill='%23fff' stroke='%23e58fa8'/%3E%3Ccircle cx='112' cy='12' r='2' fill='%23fff' stroke='%23e58fa8'/%3E%3Ccircle cx='124' cy='12' r='2' fill='%23fff' stroke='%23e58fa8'/%3E%3Ccircle cx='136' cy='12' r='2' fill='%23fff' stroke='%23e58fa8'/%3E%3Ccircle cx='148' cy='12' r='2' fill='%23fff' stroke='%23e58fa8'/%3E%3Cpath d='M80 9.3 C80 3 71 3 71 9.3 C71 14.7 80 17.4 80 21 C80 17.4 89 14.7 89 9.3 C89 3 80 3 80 9.3Z' fill='%23e58fa8' stroke='%23b4436c' stroke-width='1.2'/%3E%3Cpath d='M64 10.5 C64 7 59 7 59 10.5 C59 13.5 64 15 64 17 C64 15 69 13.5 69 10.5 C69 7 64 7 64 10.5Z M96 10.5 C96 7 91 7 91 10.5 C91 13.5 96 15 96 17 C96 15 101 13.5 101 10.5 C101 7 96 7 96 10.5Z' fill='%23f7c6d4'/%3E%3C/svg%3E");
+}
+
+[data-theme="coquette"] body {
+    font-weight: 500;
+}
+
+[data-theme="coquette"] .welcome,
+[data-theme="coquette"] .home,
+[data-theme="coquette"] .time {
+    background-image: var(--gingham);
+    background-size: 28px 28px;
+}
+
+[data-theme="coquette"] .home,
+[data-theme="coquette"] .time,
+[data-theme="coquette"] .wishas {
+    background-color: var(--blush);
+}
+
+/* scalloped lace edges between sections */
+[data-theme="coquette"] .home::after,
+[data-theme="coquette"] .hadist::before,
+[data-theme="coquette"] .hadist::after,
+[data-theme="coquette"] footer::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 12px;
+    background-size: 24px 12px;
+    background-repeat: repeat-x;
+    pointer-events: none;
+}
+
+[data-theme="coquette"] .home::after {
+    bottom: 0;
+    background-image: radial-gradient(circle at 12px 0, transparent 11.5px, var(--cream) 12px);
+}
+
+[data-theme="coquette"] .hadist::before {
+    top: 0;
+    background-image: radial-gradient(circle at 12px 100%, transparent 11.5px, var(--cream) 12px);
+    transform: scaleY(-1);
+}
+
+[data-theme="coquette"] .hadist::after {
+    bottom: 0;
+    background-image: radial-gradient(circle at 12px 0, transparent 11.5px, var(--blush) 12px);
+}
+
+[data-theme="coquette"] footer::before {
+    top: 0;
+    background-image: radial-gradient(circle at 12px 100%, transparent 11.5px, var(--blush) 12px);
+    transform: scaleY(-1);
+}
+
+/* titles with a bow on top and a heart divider below */
+[data-theme="coquette"] .bride h3,
+[data-theme="coquette"] .hadist h2,
+[data-theme="coquette"] .time h2,
+[data-theme="coquette"] .galeri .container h2,
+[data-theme="coquette"] .galeri div:nth-of-type(2) h2,
+[data-theme="coquette"] .wishas div:nth-of-type(1) h2,
+[data-theme="coquette"] .wishas div:nth-of-type(2) h2 {
+    font-family: var(--font-script);
+    font-weight: 700;
+    font-size: 2.6rem;
+    line-height: 1.2;
+    color: var(--deep);
+}
+
+[data-theme="coquette"] .time h2::before,
+[data-theme="coquette"] .galeri .container h2::before,
+[data-theme="coquette"] .wishas div:nth-of-type(1) h2::before,
+[data-theme="coquette"] .wishas div:nth-of-type(2) h2::before {
+    content: '';
+    display: block;
+    width: 64px;
+    height: 38px;
+    margin: 0 auto 0.4rem;
+    background: var(--bow) center / contain no-repeat;
+}
+
+[data-theme="coquette"] .bride h3::after,
+[data-theme="coquette"] .hadist h2::after,
+[data-theme="coquette"] .time h2::after,
+[data-theme="coquette"] .galeri .container h2::after,
+[data-theme="coquette"] .wishas div:nth-of-type(1) h2::after,
+[data-theme="coquette"] .wishas div:nth-of-type(2) h2::after {
+    content: '';
+    display: block;
+    width: 160px;
+    height: 24px;
+    margin: 0.6rem auto 0;
+    background: var(--divider) center / contain no-repeat;
+}
+
+[data-theme="coquette"] .welcome h2,
+[data-theme="coquette"] .home h2 {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--deep);
+}
+
+/* round photos with a pearl ring and a bow */
+[data-theme="coquette"] .welcome figure,
+[data-theme="coquette"] .home figure,
+[data-theme="coquette"] .bride .bride_couple li figure {
+    position: relative;
+}
+
+[data-theme="coquette"] .welcome figure::before,
+[data-theme="coquette"] .home figure::before {
+    content: '';
+    position: absolute;
+    top: -1.6rem;
+    left: 50%;
+    z-index: 2;
+    width: 90px;
+    height: 54px;
+    transform: translateX(-50%);
+    background: var(--bow) center / contain no-repeat;
+}
+
+[data-theme="coquette"] .welcome figure img,
+[data-theme="coquette"] .home figure img,
+[data-theme="coquette"] .bride .bride_couple li figure img {
+    width: 11rem;
+    height: 11rem;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    outline: 3px dotted var(--rose);
+    outline-offset: 5px;
+    box-shadow: 0 8px 24px rgba(180, 67, 108, 0.2);
+    background-color: var(--blush);
+}
+
+[data-theme="coquette"] .welcome figure figcaption,
+[data-theme="coquette"] .home figure figcaption,
+[data-theme="coquette"] .bride .bride_couple li figure figcaption {
+    font-family: var(--font-script);
+    font-weight: 700;
+    font-size: 2.8rem;
+    line-height: 1.2;
+    color: var(--deep);
+    margin-top: 1.2rem;
+}
+
+[data-theme="coquette"] .welcome p span {
+    font-family: var(--font-script);
+    font-weight: 700;
+    font-size: 2.2rem;
+    color: var(--deep);
+}
+
+/* candy buttons */
+[data-theme="coquette"] .welcome button,
+[data-theme="coquette"] .home a,
+[data-theme="coquette"] .time a,
+[data-theme="coquette"] .wishas div:nth-of-type(2) > form button {
+    background-color: var(--rose);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 0.7rem 1.6rem;
+    font-weight: 600;
+    box-shadow: 0 4px 0 var(--deep);
+    transition: var(--transition-small);
+}
+
+[data-theme="coquette"] .welcome button:hover,
+[data-theme="coquette"] .home a:hover,
+[data-theme="coquette"] .time a:hover,
+[data-theme="coquette"] .wishas div:nth-of-type(2) > form button:hover {
+    background-color: var(--rose);
+    color: #fff;
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--deep);
+}
+
+[data-theme="coquette"] .galeri .container button:nth-of-type(3),
+[data-theme="coquette"] .wishas div:nth-of-type(1) > div figure button {
+    color: var(--deep);
+    background-color: #fff;
+    border: 2px dashed var(--rose);
+    border-radius: 999px;
+    padding: 0.5rem 1.4rem;
+    font-weight: 600;
+}
+
+/* countdown: pink candies */
+[data-theme="coquette"] .home .home-time div {
+    width: 3.6rem;
+    height: 3.6rem;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--rose);
+    color: #fff;
+    box-shadow: 0 4px 0 var(--deep);
+}
+
+[data-theme="coquette"] .home .home-time div p {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+[data-theme="coquette"] .home a {
+    margin: 1.8rem auto 1rem;
+}
+
+/* stitched cards */
+[data-theme="coquette"] .bride .bride_couple li,
+[data-theme="coquette"] .time div:nth-of-type(1) div,
+[data-theme="coquette"] .time div:nth-of-type(1) div:nth-of-type(2),
+[data-theme="coquette"] .galeri .container,
+[data-theme="coquette"] .wishas div:nth-of-type(1) > div figure,
+[data-theme="coquette"] .wishas > div:nth-of-type(2),
+[data-theme="coquette"] .wishas > div:nth-of-type(3) {
+    background-color: #fff;
+    border: 2px dashed var(--rose);
+    border-radius: 2rem;
+    box-shadow: 0 0 0 6px #fff, 0 10px 30px rgba(180, 67, 108, 0.12);
+}
+
+[data-theme="coquette"] .bride .bride_couple ul {
+    gap: 4rem;
+}
+
+[data-theme="coquette"] .bride .bride_couple li {
+    position: relative;
+    padding: 3rem 1.4rem 2rem;
+}
+
+[data-theme="coquette"] .bride .bride_couple span {
+    color: var(--rose);
+}
+
+[data-theme="coquette"] .time div:nth-of-type(1) div h3 {
+    font-family: var(--font-script);
+    font-weight: 700;
+    font-size: 2.4rem;
+    color: var(--deep);
+}
+
+[data-theme="coquette"] .time div:nth-of-type(1) div::before {
+    content: '';
+    position: absolute;
+    top: -1.4rem;
+    left: 50%;
+    width: 64px;
+    height: 38px;
+    transform: translateX(-50%);
+    background: var(--bow) center / contain no-repeat;
+}
+
+[data-theme="coquette"] .time > div:nth-of-type(1) {
+    gap: 2.6rem;
+}
+
+/* hadist */
+[data-theme="coquette"] .hadist {
+    background-color: var(--pink);
+}
+
+[data-theme="coquette"] .hadist p {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 2rem 1.4rem;
+    background-color: #fff;
+    border: 2px dashed var(--rose);
+    border-radius: 2rem;
+}
+
+[data-theme="coquette"] .hadist p span {
+    font-weight: 600;
+    color: var(--deep);
+}
+
+/* gallery */
+[data-theme="coquette"] .galeri .container figure img,
+[data-theme="coquette"] .galeri div:nth-of-type(2) > div img {
+    border-radius: 1.4rem;
+}
+
+[data-theme="coquette"] .galeri div:nth-of-type(2) {
+    background-color: var(--blush);
+    background-image: var(--gingham);
+    background-size: 28px 28px;
+}
+
+[data-theme="coquette"] .galeri div:nth-of-type(2) > div {
+    background-color: #fff;
+}
+
+/* form */
+[data-theme="coquette"] .wishas div:nth-of-type(2) > form input,
+[data-theme="coquette"] .wishas div:nth-of-type(2) > form select,
+[data-theme="coquette"] .wishas div:nth-of-type(2) > form textarea {
+    border: 2px solid var(--pink);
+    border-radius: 1rem;
+    background-color: var(--cream);
+}
+
+[data-theme="coquette"] .wishas hr {
+    border: none;
+    border-top: 2px dashed var(--pink);
+}
+
+[data-theme="coquette"] .wishas div:nth-of-type(3) .button-grup {
+    border: 2px solid var(--pink);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+/* footer, navbar, audio */
+[data-theme="coquette"] footer {
+    background-color: var(--pink);
+}
+
+[data-theme="coquette"] footer h2 {
+    font-weight: 700;
+    color: var(--deep);
+}
+
+[data-theme="coquette"] footer > div {
+    border-top: 2px dashed var(--rose);
+}
+
+[data-theme="coquette"] header nav {
+    background-color: var(--cream);
+    border-top: 2px dashed var(--rose);
+}
+
+[data-theme="coquette"] header nav a {
+    color: var(--deep);
+}
+
+[data-theme="coquette"] .audio button {
+    background-color: var(--rose);
+    color: #fff;
+}
+
+@media screen and (max-width: 768px) {
+    [data-theme="coquette"] .bride .bride_couple span {
+        position: absolute;
+        bottom: -3.6rem;
+        left: 50%;
+        margin: 0;
+        transform: translateX(-50%);
+    }
+}
+
+@media screen and (min-width: 769px) {
+    [data-theme="coquette"] .bride .bride_couple ul {
+        gap: 3rem;
+    }
+
+    [data-theme="coquette"] .bride .bride_couple li {
+        width: calc(50% - 1.5rem);
+    }
+
+    [data-theme="coquette"] .bride .bride_couple span {
+        top: 7rem;
+        right: -2.6rem;
+    }
+}

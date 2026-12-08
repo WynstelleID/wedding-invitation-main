@@ -16,7 +16,7 @@
 }
 
 .galeri .container h2, .galeri div:nth-of-type(2) h2 {
-    font-family: var(--sacramento);
+    font-family: var(--font-script);
     font-size: var(--fontSize-heading-base);
     font-weight: 400;
     padding: 2rem 1rem;
@@ -96,16 +96,17 @@
 
 .galeri .container button:nth-of-type(3) {
     padding: 0.5rem 1rem;
-    background-color: #fff;
-    border: 1px solid #000;
+    color: var(--accent);
+    background-color: var(--surface);
+    border: 1px solid var(--accent);
     border-radius: 20px;
     margin-top: 1rem;
     transition: var(--transition-small);
 }
 
 .galeri .container button:nth-of-type(3):hover {
-    color: #fff;
-    background-color: #000;
+    color: var(--on-accent);
+    background-color: var(--accent);
     cursor: pointer;
 }
 
@@ -118,7 +119,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: #fff;
+    background-color: var(--surface);
     z-index: 99;
     overflow-y: auto;
     transition: all .3s ease;

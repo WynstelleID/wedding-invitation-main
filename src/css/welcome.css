@@ -6,14 +6,14 @@
     justify-content: center;
     flex-direction: column;
     text-align: center;
-    background-color: #212529;
+    background-color: var(--welcome-bg);
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
     z-index: 99;
-    color: #fff;
+    color: var(--welcome-color);
     transition: all 2s ease-in;
     opacity: 0;
     transform: translateY(-100%);
@@ -31,7 +31,7 @@
 
 .welcome h2 {
     font-size: 2.4rem;
-    font-family: var(--sacramento);
+    font-family: var(--font-script);
     font-weight: 400;
 }
 
@@ -49,12 +49,12 @@
     border-radius: 50%;
     object-fit: cover;
     box-shadow: var(--shadow-md);
-    border: 2px solid #fff;
+    border: 2px solid var(--welcome-color);
 }
 
 .welcome figure figcaption {
     font-size: var(--fontSize-heading-base);
-    font-family: var(--sacramento);
+    font-family: var(--font-script);
     font-weight: 400;
     margin-top: 0.5rem;
 }
@@ -70,7 +70,8 @@
     align-items: inherit;
     justify-content: inherit;
     gap: 0.4rem;
-    color: #000;
+    color: var(--accent);
+    background-color: var(--surface);
     padding: 0.5rem 1rem;
     border: none;
     transition: var(--transition-small);
@@ -79,8 +80,8 @@
 }
 
 .welcome button:hover {
-    color: #fff;
-    background-color: #000;
+    color: var(--on-accent);
+    background-color: var(--accent);
 }
 
 .welcome button i {

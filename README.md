@@ -28,6 +28,13 @@
 
 - **Gallery**: You may include more than 5 images; just ensure they are optimized for web use.
 - **Audio**: Replace default audio files and optimize their sizes.
+- **Theme**: Set `theme` to `classic` (default), `batik`, `deco`, `botanical`, `editorial`, `coquette`, `islamic`,
+  `peranakan`, `minimal`, `filmstrip` or `regency`. Each theme lives in `src/themes/<name>/theme.css`. To preview a
+  theme without editing `data.js`, add `&theme=<name>` to the invitation URL.
+- **Religion**: Set `religion` to `islam` (default), `kristen`, `katolik`, `hindu`, `buddha` or `umum`. This picks the
+  greeting, verse, ceremony name and closing from `src/assets/data/greetings.js`. To change one field only, put it in
+  `greeting`, e.g. `greeting: { verseSource: "QS. An-Nisa Ayat 1" }`. An empty value hides that text; an empty verse
+  hides the whole verse section.
 
 ### Setting Up Google Sheets API
 

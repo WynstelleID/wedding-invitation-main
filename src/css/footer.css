@@ -7,7 +7,7 @@ footer {
 
 footer h2 {
     font-size: var(--fontSize-heading-base);
-    font-family: var(--sacramento);
+    font-family: var(--font-script);
     font-weight: 400;
     margin-top: 1rem;
 }
@@ -23,7 +23,7 @@ footer > div {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-top: 1px solid #000;
+    border-top: 1px solid var(--accent);
     margin-top: 1rem;
     padding-top: 0.6rem;
 }
@@ -40,6 +40,6 @@ footer > div a {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #000;
+    color: var(--accent);
     font-size: 0.8rem;
 }
