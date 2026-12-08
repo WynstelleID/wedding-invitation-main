@@ -22,8 +22,8 @@ export const data = {
 
   time: {
     marriage: {
-      year: "2026",
-      month: "Januari",
+      year: "2027",
+      month: "Februari",
       date: "1",
       day: "Senin",
       hours: {
@@ -32,10 +32,10 @@ export const data = {
       },
     },
     reception: {
-      year: "2026",
-      month: "Januari",
-      date: "2",
-      day: "Selasa",
+      year: "2027",
+      month: "Februari",
+      date: "1",
+      day: "Senin",
       hours: {
         start: "11.00",
         finish: "Selesai",

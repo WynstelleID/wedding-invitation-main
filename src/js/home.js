@@ -37,6 +37,8 @@ export const home = () => {
                 </div>`;
     };
 
+    let intervalId;
+
     const updateCountdown = (endTime, homeTime) => {
         const now = new Date().getTime();
         const distance = endTime - now;
@@ -59,7 +61,7 @@ export const home = () => {
         const endTime = new Date(`${String(year)}-${String(monthNameToNumber(month)).padStart(2, '0')}-${String(date).padStart(2, '0')}T00:00:00`);
 
         updateCountdown(endTime, homeTime);
-        setInterval(() => updateCountdown(endTime, homeTime), 1000);
+        intervalId = setInterval(() => updateCountdown(endTime, homeTime), 1000);
     };
 
     const initializeHome = () => {
