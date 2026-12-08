@@ -1,6 +1,6 @@
 import {data} from "../../assets/data/data.js";
 
-// Polaroid grid instead of the slider: every photo at once. Slider controls are hidden in theme.css.
+// Renders every photo at once instead of the slider (polaroid grid, film strip). Each theme hides the slider controls.
 const galeri = () => {
     const figure = document.querySelector('.galeri .container figure');
     figure.innerHTML = data.galeri
