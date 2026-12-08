@@ -1,4 +1,7 @@
 export const data = {
+  // classic (default) or a folder name in src/themes, e.g. "batik"
+  theme: "classic",
+
   bride: {
     L: {
       id: 1,

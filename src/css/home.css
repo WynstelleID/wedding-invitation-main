@@ -18,7 +18,7 @@
 
 .home h2 {
     font-size: 2.4rem;
-    font-family: var(--sacramento);
+    font-family: var(--font-script);
     font-weight: 400;
 }
 
@@ -37,7 +37,7 @@
 .home figure figcaption {
     margin: 0 0 0.5rem;
     font-weight: 400;
-    font-family: var(--sacramento);
+    font-family: var(--font-script);
     font-size: var(--fontSize-heading-lg);
 }
 
@@ -59,7 +59,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #000;
+    border: 1px solid var(--accent);
     border-radius: 8px;
 }
 
@@ -75,9 +75,9 @@
 
 .home a {
     padding: 0.5rem 1rem;
-    color: #fff;
+    color: var(--on-accent);
     font-size: 1rem;
-    background-color: #000;
+    background-color: var(--accent);
     margin: 1rem auto;
     border-radius: 20px;
     width: fit-content;

@@ -14,7 +14,7 @@
 
 .bride h3 {
     font-size: var(--fontSize-heading-base);
-    font-family: var(--sacramento);
+    font-family: var(--font-script);
     font-weight: 400;
     margin: 1rem 0;
 }
@@ -49,19 +49,19 @@
 .bride .bride_couple li figure figcaption {
     font-size: var(--fontSize-heading-base);
     margin: 1rem 0;
-    font-family: var(--sacramento);
+    font-family: var(--font-script);
 }
 
 .bride .bride_couple span {
     font-size: 3.4rem;
-    font-family: var(--sacramento);
+    font-family: var(--font-script);
     font-weight: 400;
     margin-top: 1rem;
 }
 
 .bride i, .hadist i, .time a + p + i, .galeri > i {
     font-size: 3rem;
-    color: #908d8d;
+    color: var(--muted);
     position: absolute;
     z-index: 10;
     animation: upAndDown 3s infinite;
@@ -102,7 +102,7 @@
 
 .hadist h2 {
     font-size: var(--fontSize-heading-base);
-    font-family: var(--sacramento);
+    font-family: var(--font-script);
     font-weight: 400;
     margin-bottom: 1rem;
 }
