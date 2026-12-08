@@ -6,6 +6,11 @@ export const data = {
   religion: "islam",
   // override single fields of the preset, e.g. { verseSource: "QS. An-Nisa Ayat 1" }
   greeting: {},
+  // example for overriding the entire greeting object:
+  //  greeting: {
+  //    verse: "Kasih itu sabar; kasih itu murah hati...",
+  //    verseSource: "1 Korintus 13:4",
+  //  },
 
   bride: {
     L: {
