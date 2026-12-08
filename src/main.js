@@ -5,6 +5,7 @@ import {galeri} from "./js/galeri.js";
 import {wishas} from "./js/wishas.js";
 import {navbar} from "./js/navbar.js";
 import {welcome} from "./js/welcome.js";
+import {greeting} from "./js/greeting.js";
 import {data} from "./assets/data/data.js";
 import {getQueryParameter} from "./utils/helper.js";
 import {themeScripts} from "./themes/registry.js";
@@ -29,6 +30,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     AOS.init();
 
     const {sections = {}} = await (themeScripts[theme]?.() ?? {});
-    const render = {welcome, navbar, home, bride, time, galeri, wishas, ...sections};
+    const render = {greeting, welcome, navbar, home, bride, time, galeri, wishas, ...sections};
     Object.values(render).forEach((section) => section());
 });

@@ -2,6 +2,11 @@ export const data = {
   // classic (default) or a folder name in src/themes, e.g. "batik"
   theme: "classic",
 
+  // islam | kristen | katolik | hindu | buddha | umum (see greetings.js)
+  religion: "islam",
+  // override single fields of the preset, e.g. { verseSource: "QS. An-Nisa Ayat 1" }
+  greeting: {},
+
   bride: {
     L: {
       id: 1,
