@@ -3,6 +3,9 @@
 - **Data Storage**: Uses Google Sheets API for storing and managing invitation data.
 - **Responsive Design**: Optimized for various screen sizes.
 - **Guest List**: Only guests listed in the `guests` sheet of your Google Sheets file can open the invitation.
+- **Themes**: 11 designs (colors, fonts, ornaments and layout), picked with one line in `data.js`. See [Themes](#themes).
+- **Religion Presets**: Greeting, verse, ceremony name and closing text for Islam, Kristen, Katolik, Hindu, Buddha or a
+  general version. See [Religion & Greeting](#religion--greeting).
 
 ## Tech Stack
 
@@ -28,13 +31,88 @@
 
 - **Gallery**: You may include more than 5 images; just ensure they are optimized for web use.
 - **Audio**: Replace default audio files and optimize their sizes.
-- **Theme**: Set `theme` to `classic` (default), `batik`, `deco`, `botanical`, `editorial`, `coquette`, `islamic`,
-  `peranakan`, `minimal`, `filmstrip` or `regency`. Each theme lives in `src/themes/<name>/theme.css`. To preview a
-  theme without editing `data.js`, add `&theme=<name>` to the invitation URL.
-- **Religion**: Set `religion` to `islam` (default), `kristen`, `katolik`, `hindu`, `buddha` or `umum`. This picks the
-  greeting, verse, ceremony name and closing from `src/assets/data/greetings.js`. To change one field only, put it in
-  `greeting`, e.g. `greeting: { verseSource: "QS. An-Nisa Ayat 1" }`. An empty value hides that text; an empty verse
-  hides the whole verse section.
+- **Theme**: Set `theme` to pick the design. See [Themes](#themes).
+- **Religion**: Set `religion` and, if needed, `greeting`. See [Religion & Greeting](#religion--greeting).
+
+### Themes
+
+Set `theme` in `data.js`:
+
+```javascript
+theme: "batik",
+```
+
+| `theme`     | Category            | Look                                                                                     |
+| ----------- | ------------------- | ---------------------------------------------------------------------------------------- |
+| `classic`   | Default             | Black & white, script titles, wave shapes, floating hearts                               |
+| `batik`     | Cultural & Heritage | Sogan brown, maroon & gold, kawung pattern, tumpal borders, gunungan, arch photo frames  |
+| `islamic`   | Cultural & Heritage | Emerald & gold, 8-point star pattern, pointed arch photos, hanging lanterns              |
+| `peranakan` | Cultural & Heritage | Red & gold, 囍 sign, coin pattern, red lanterns, round moon-gate photos                  |
+| `deco`      | Classic & Elegant   | Black & gold Art Deco, fan pattern, sunburst, stepped frames                             |
+| `regency`   | Classic & Elegant   | Powder blue & gold, letter with a wax-seal button, oval cameo photos, gold-framed gallery |
+| `botanical` | Garden & Nature     | Sage & blush, watercolor washes, leaf sprigs, leaf-wreath photos                         |
+| `editorial` | Modern & Minimalist | Black & white magazine look, full-screen photo, numbered sections, polaroid gallery      |
+| `minimal`   | Modern & Minimalist | Sand & charcoal, thin serif type, no ornaments                                           |
+| `filmstrip` | Modern & Playful    | Dark cinema, marquee lights, flip-clock countdown, ticket-style events, film strip gallery |
+| `coquette`  | Playful & Whimsical | Pink gingham, bows, pearl-ring photos, stitched cards, scalloped edges                   |
+
+**Preview a theme** without editing `data.js` by adding `&theme=<name>` to the invitation link:
+
+```
+https://your-site.vercel.app/?to=Budi%20Santoso&theme=regency
+```
+
+An unknown name falls back to `classic`.
+
+> **Note:** The theme only changes the design. The text comes from `religion`. `islamic` shows Islamic motifs
+> (arches, lanterns), so pick another theme for non-Muslim couples.
+
+**Add a new theme:**
+
+1. Create `src/themes/<name>/theme.css`.
+2. Start the file with `@import url('../_shared/flat-layout.css');` to get the shared layout, then your Google Fonts
+   `@import`.
+3. Prefix every rule with `[data-theme="<name>"]` and override the CSS variables from
+   `src/assets/styles/global.css` (`--bg-color`, `--surface`, `--accent`, `--font-body`, `--font-script`, ...).
+4. Only if the theme needs different HTML for a section, add it to `src/themes/registry.js`. The `editorial` and
+   `filmstrip` gallery renderer in `src/themes/_shared/gallery-all.js` is an example.
+
+### Religion & Greeting
+
+Set `religion` in `data.js`:
+
+```javascript
+religion: "kristen",
+greeting: {},
+```
+
+| `religion` | Greeting                                    | Verse                     | Ceremony            | Closing                                     |
+| ---------- | ------------------------------------------- | ------------------------- | ------------------- | ------------------------------------------- |
+| `islam`    | Bismillah + Assalamualaikum Warahmatullahi Wabarakatuh | QS. Ar-Rum Ayat 21 | Akad        | Wassalamualaikum Warahmatullahi Wabarakatuh + Alhamdulillah |
+| `kristen`  | Salam Sejahtera dalam Kasih Kristus         | Matius 19:6               | Pemberkatan         | Tuhan Yesus Memberkati                      |
+| `katolik`  | Salam Damai Kristus                         | Matius 19:6               | Sakramen Perkawinan | Berkah Dalem                                |
+| `hindu`    | Om Swastiastu                               | Rgveda X.85.42            | Pawiwahan           | Om Shanti Shanti Shanti Om                  |
+| `buddha`   | Namo Buddhaya                               | none, section hidden      | Pemberkatan         | Sabbe Satta Bhavantu Sukhitatta             |
+| `umum`     | Dengan Penuh Sukacita                       | none, section hidden      | Pernikahan          | Terima Kasih                                |
+
+`islam` is the default, and an unknown value falls back to it.
+
+**Change single texts** with `greeting`. Fields you leave out still come from the preset:
+
+```javascript
+religion: "kristen",
+greeting: {
+  verse: "Kasih itu sabar; kasih itu murah hati...",
+  verseSource: "1 Korintus 13:4",
+},
+```
+
+Available fields: `opening`, `salam`, `verseTitle`, `verse`, `verseSource`, `eventIntro`, `ceremony`, `closingSalam`,
+`closingLine`. Set a field to `""` to hide it. An empty `verse` hides the whole verse section. `ceremony` names the
+first event card; the second card always says "Resepsi".
+
+All presets live in `src/assets/data/greetings.js`. Please check the non-Islamic texts with the couple before
+sending the invitation.
 
 ### Setting Up Google Sheets API
 
