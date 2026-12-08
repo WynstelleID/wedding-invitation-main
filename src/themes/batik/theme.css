@@ -1,4 +1,5 @@
 /* Batik Nusantara: sogan brown, maroon & gold, kawung pattern, tumpal borders, gunungan ornament. */
+@import url('../_shared/flat-layout.css');
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap');
 
 [data-theme="batik"] {
@@ -32,25 +33,6 @@
 [data-theme="batik"] body {
     font-size: 1.1rem;
     background-image: var(--kawung-light);
-}
-
-/* layout: drop the wave shapes and floating hearts, use straight bands with batik borders */
-[data-theme="batik"] section > svg,
-[data-theme="batik"] .bride > i,
-[data-theme="batik"] .hadist > i,
-[data-theme="batik"] .time > i,
-[data-theme="batik"] .galeri > i {
-    display: none;
-}
-
-[data-theme="batik"] .bride,
-[data-theme="batik"] .hadist,
-[data-theme="batik"] .time,
-[data-theme="batik"] .galeri,
-[data-theme="batik"] .wishas {
-    margin-top: 0;
-    min-height: auto;
-    padding: 5rem 1.4rem;
 }
 
 [data-theme="batik"] .welcome::before,
@@ -249,10 +231,6 @@
     margin-top: 2.6rem;
 }
 
-[data-theme="batik"] .bride .bride_couple ul {
-    gap: 0;
-}
-
 [data-theme="batik"] .bride .bride_couple li figure figcaption {
     font-size: 2.4rem;
     color: var(--maroon);
@@ -262,7 +240,6 @@
 
 [data-theme="batik"] .bride .bride_couple span {
     color: var(--gold);
-    margin: 1rem 0;
 }
 
 /* hadist: maroon band */
@@ -295,18 +272,8 @@
     background-color: var(--bg-color);
 }
 
-[data-theme="batik"] .time > div:nth-of-type(1) {
-    display: grid;
-    gap: 1.4rem;
-    max-width: 48rem;
-    margin: 2rem auto 0;
-}
-
 [data-theme="batik"] .time div:nth-of-type(1) div,
 [data-theme="batik"] .time div:nth-of-type(1) div:nth-of-type(2) {
-    position: relative;
-    margin-top: 0;
-    padding: 2.4rem 1.4rem;
     background-color: var(--surface);
     border: 1px solid var(--gold);
     outline: 1px solid var(--gold);
@@ -378,7 +345,6 @@
 [data-theme="batik"] .wishas div:nth-of-type(1) > div figure,
 [data-theme="batik"] .wishas > div:nth-of-type(2),
 [data-theme="batik"] .wishas > div:nth-of-type(3) {
-    position: relative;
     background-color: var(--surface);
     border: 1px solid var(--gold);
     border-radius: 6px;
@@ -410,9 +376,6 @@
 
 /* footer, navbar, audio */
 [data-theme="batik"] footer {
-    position: relative;
-    margin-top: 0;
-    padding: 4rem 1.4rem;
     background-color: var(--sogan);
     background-image: var(--kawung-dark);
     color: var(--cream);
@@ -448,42 +411,4 @@
     background-color: var(--maroon);
     color: var(--gold-soft);
     border: 1px solid var(--gold);
-}
-
-@media screen and (max-width: 768px) {
-    [data-theme="batik"] footer {
-        padding-bottom: 5rem;
-    }
-}
-
-@media screen and (min-width: 769px) {
-    [data-theme="batik"] .bride,
-    [data-theme="batik"] .hadist,
-    [data-theme="batik"] .time,
-    [data-theme="batik"] .galeri,
-    [data-theme="batik"] .wishas,
-    [data-theme="batik"] footer {
-        padding: 6rem max(2rem, calc(50% - 30rem));
-    }
-
-    [data-theme="batik"] .bride .bride_couple ul {
-        flex-direction: row;
-        align-items: flex-start;
-    }
-
-    [data-theme="batik"] .bride .bride_couple li {
-        position: relative;
-        width: 50%;
-    }
-
-    [data-theme="batik"] .bride .bride_couple span {
-        position: absolute;
-        top: 5rem;
-        right: -1rem;
-        margin: 0;
-    }
-
-    [data-theme="batik"] .time > div:nth-of-type(1) {
-        grid-template-columns: 1fr 1fr;
-    }
 }

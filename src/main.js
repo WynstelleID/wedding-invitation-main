@@ -7,6 +7,7 @@ import {navbar} from "./js/navbar.js";
 import {welcome} from "./js/welcome.js";
 import {data} from "./assets/data/data.js";
 import {getQueryParameter} from "./utils/helper.js";
+import {themeScripts} from "./themes/registry.js";
 
 // ?theme= overrides data.theme so one deploy can demo every template.
 // The page stays hidden (see global.css) until the theme stylesheet has loaded.
@@ -24,14 +25,10 @@ if (theme === 'classic') {
 }
 
 // load content
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
     AOS.init();
 
-    welcome();
-    navbar();
-    home();
-    bride()
-    time();
-    galeri();
-    wishas();
+    const {sections = {}} = await (themeScripts[theme]?.() ?? {});
+    const render = {welcome, navbar, home, bride, time, galeri, wishas, ...sections};
+    Object.values(render).forEach((section) => section());
 });

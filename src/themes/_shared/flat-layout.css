@@ -1,0 +1,88 @@
+/*
+ * Shared layout for themes: straight bands instead of waves, centered content on desktop,
+ * couple and event cards side by side on desktop.
+ * Themes own colors/borders. They must not override padding, grid columns or the "&" position
+ * outside a media query, or the desktop rules below stop applying.
+ */
+[data-theme] section > svg,
+[data-theme] .bride > i,
+[data-theme] .hadist > i,
+[data-theme] .time > i,
+[data-theme] .galeri > i {
+    display: none;
+}
+
+[data-theme] .bride,
+[data-theme] .hadist,
+[data-theme] .time,
+[data-theme] .galeri,
+[data-theme] .wishas {
+    margin-top: 0;
+    min-height: auto;
+    padding: 5rem 1.4rem;
+}
+
+[data-theme] footer {
+    position: relative;
+    margin-top: 0;
+    padding: 4rem 1.4rem 5rem;
+}
+
+[data-theme] .bride .bride_couple ul {
+    gap: 0;
+}
+
+[data-theme] .bride .bride_couple span {
+    margin: 1rem 0;
+}
+
+[data-theme] .time > div:nth-of-type(1) {
+    display: grid;
+    gap: 1.4rem;
+    max-width: 48rem;
+    margin: 2rem auto 0;
+}
+
+[data-theme] .time div:nth-of-type(1) div,
+[data-theme] .time div:nth-of-type(1) div:nth-of-type(2) {
+    position: relative;
+    margin-top: 0;
+    padding: 2.4rem 1.4rem;
+}
+
+[data-theme] .wishas > div:nth-of-type(2),
+[data-theme] .wishas > div:nth-of-type(3) {
+    position: relative;
+}
+
+@media screen and (min-width: 769px) {
+    [data-theme] .bride,
+    [data-theme] .hadist,
+    [data-theme] .time,
+    [data-theme] .galeri,
+    [data-theme] .wishas,
+    [data-theme] footer {
+        padding: 6rem max(2rem, calc(50% - 30rem));
+    }
+
+    [data-theme] .bride .bride_couple ul {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    [data-theme] .bride .bride_couple li {
+        position: relative;
+        width: 50%;
+    }
+
+    [data-theme] .bride .bride_couple span {
+        position: absolute;
+        top: 5rem;
+        right: -1rem;
+        margin: 0;
+    }
+
+    [data-theme] .time > div:nth-of-type(1) {
+        grid-template-columns: 1fr 1fr;
+    }
+}

@@ -1,0 +1,384 @@
+/* Editorial Monochrome (Modern & Minimalist): magazine layout, full-bleed photo, numbered sections, polaroid grid. */
+@import url('../_shared/flat-layout.css');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+[data-theme="editorial"] {
+    --paper: #f5f3ef;
+    --ink: #111111;
+    --gray: #6b6b6b;
+    --line: #d9d5cc;
+
+    --primary-font-color: var(--ink);
+    --bg-color: #ebe8e1;
+    --surface: var(--paper);
+    --accent: var(--ink);
+    --on-accent: var(--paper);
+    --muted: var(--gray);
+    --welcome-bg: var(--ink);
+    --welcome-color: var(--paper);
+    --font-body: 'Inter', sans-serif;
+    --font-script: 'Playfair Display', serif;
+}
+
+[data-theme="editorial"] body {
+    font-weight: 300;
+    font-size: 0.95rem;
+}
+
+/* labels: small spaced caps */
+[data-theme="editorial"] .welcome h2,
+[data-theme="editorial"] .home h2,
+[data-theme="editorial"] .home h3,
+[data-theme="editorial"] .hadist h2,
+[data-theme="editorial"] .bride::before,
+[data-theme="editorial"] .time::before,
+[data-theme="editorial"] .galeri::before,
+[data-theme="editorial"] .wishas::before {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 600;
+    font-style: normal;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+}
+
+/* numbered section headers */
+[data-theme="editorial"] .bride::before,
+[data-theme="editorial"] .time::before,
+[data-theme="editorial"] .galeri::before,
+[data-theme="editorial"] .wishas::before {
+    display: block;
+    text-align: left;
+    border-top: 1px solid var(--ink);
+    padding-top: 0.8rem;
+    margin-bottom: 3rem;
+}
+
+[data-theme="editorial"] .bride::before { content: '01 — Mempelai'; }
+[data-theme="editorial"] .time::before { content: '02 — Waktu & Tempat'; }
+[data-theme="editorial"] .galeri::before { content: '03 — Galeri'; }
+[data-theme="editorial"] .wishas::before { content: '04 — Hadiah & Ucapan'; }
+
+[data-theme="editorial"] .bride,
+[data-theme="editorial"] .time,
+[data-theme="editorial"] .galeri,
+[data-theme="editorial"] .wishas {
+    text-align: left;
+}
+
+/* titles: big serif italic */
+[data-theme="editorial"] .bride h3,
+[data-theme="editorial"] .time h2,
+[data-theme="editorial"] .galeri .container h2,
+[data-theme="editorial"] .galeri div:nth-of-type(2) h2,
+[data-theme="editorial"] .wishas div:nth-of-type(1) h2,
+[data-theme="editorial"] .wishas div:nth-of-type(2) h2 {
+    font-family: var(--font-script);
+    font-style: italic;
+    font-size: 2.6rem;
+    line-height: 1.15;
+    margin: 0 0 1rem;
+    text-align: left;
+}
+
+[data-theme="editorial"] .bride h2 {
+    text-align: left;
+    font-size: 1.4rem;
+}
+
+/* welcome: full-bleed black & white photo */
+[data-theme="editorial"] .welcome figure img {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    object-fit: cover;
+    filter: grayscale(1) brightness(0.45);
+}
+
+[data-theme="editorial"] .welcome figure figcaption,
+[data-theme="editorial"] .home figure figcaption {
+    font-family: var(--font-script);
+    font-style: italic;
+    font-size: 3.4rem;
+    line-height: 1.05;
+    margin-top: 1rem;
+}
+
+[data-theme="editorial"] .welcome p span {
+    font-family: var(--font-script);
+    font-size: 1.6rem;
+}
+
+/* buttons: square, spaced caps */
+[data-theme="editorial"] .welcome button,
+[data-theme="editorial"] .home a,
+[data-theme="editorial"] .time a,
+[data-theme="editorial"] .wishas div:nth-of-type(1) > div figure button,
+[data-theme="editorial"] .wishas div:nth-of-type(2) > form button {
+    border-radius: 0;
+    padding: 0.8rem 1.8rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+}
+
+[data-theme="editorial"] .welcome button {
+    background-color: transparent;
+    color: var(--paper);
+    border: 1px solid var(--paper);
+}
+
+[data-theme="editorial"] .welcome button:hover {
+    background-color: var(--paper);
+    color: var(--ink);
+}
+
+/* home */
+[data-theme="editorial"] .home {
+    background-color: var(--paper);
+}
+
+[data-theme="editorial"] .home h2 {
+    color: var(--gray);
+}
+
+[data-theme="editorial"] .home figure {
+    margin-top: 1.4rem;
+}
+
+[data-theme="editorial"] .home figure img {
+    width: min(22rem, 80vw);
+    height: 38vh;
+    border-radius: 0;
+    box-shadow: none;
+    filter: grayscale(1);
+}
+
+[data-theme="editorial"] .home .home-time {
+    gap: 0;
+    margin-top: 1.4rem;
+}
+
+[data-theme="editorial"] .home .home-time div {
+    width: auto;
+    height: auto;
+    padding: 0 1.1rem;
+    border: none;
+    border-left: 1px solid var(--line);
+    border-radius: 0;
+}
+
+[data-theme="editorial"] .home .home-time div:first-child {
+    border-left: none;
+}
+
+[data-theme="editorial"] .home .home-time div p {
+    font-family: var(--font-script);
+    font-size: 1.8rem;
+}
+
+[data-theme="editorial"] .home .home-time div p span {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray);
+}
+
+/* couple: tall black & white portraits, left aligned */
+[data-theme="editorial"] .bride .bride_couple li,
+[data-theme="editorial"] .bride .bride_couple li figure {
+    align-items: flex-start;
+}
+
+[data-theme="editorial"] .bride .bride_couple li figure img {
+    width: 100%;
+    max-width: 22rem;
+    height: 26rem;
+    border-radius: 0;
+    box-shadow: none;
+    filter: grayscale(1);
+    background-color: var(--bg-color);
+}
+
+[data-theme="editorial"] .bride .bride_couple li figure figcaption {
+    font-family: var(--font-script);
+    font-size: 2rem;
+    line-height: 1.2;
+    margin: 1rem 0 0.4rem;
+}
+
+[data-theme="editorial"] .bride .bride_couple span {
+    font-family: var(--font-script);
+    font-style: italic;
+}
+
+/* hadist: black pull quote */
+[data-theme="editorial"] .hadist {
+    background-color: var(--ink);
+    color: var(--paper);
+}
+
+[data-theme="editorial"] .hadist h2 {
+    margin-bottom: 1.6rem;
+    color: #9a9a9a;
+}
+
+[data-theme="editorial"] .hadist p {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding-left: 1.4rem;
+    border-left: 2px solid var(--paper);
+    text-align: left;
+    font-family: var(--font-script);
+    font-style: italic;
+    font-size: 1.35rem;
+    line-height: 1.6;
+}
+
+[data-theme="editorial"] .hadist p span {
+    font-family: var(--font-body);
+    font-style: normal;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #9a9a9a;
+}
+
+/* time: rules instead of boxes */
+[data-theme="editorial"] .time > div:nth-of-type(1) {
+    max-width: none;
+    margin: 2rem 0 0;
+}
+
+[data-theme="editorial"] .time div:nth-of-type(1) div,
+[data-theme="editorial"] .time div:nth-of-type(1) div:nth-of-type(2) {
+    padding: 1.4rem 0;
+    border-top: 1px solid var(--line);
+}
+
+[data-theme="editorial"] .time div:nth-of-type(1) div h3 {
+    font-family: var(--font-script);
+    font-style: italic;
+    font-size: 2.2rem;
+}
+
+[data-theme="editorial"] .time a {
+    margin: 2rem 0 1rem;
+}
+
+/* gallery: polaroid grid (rendered by theme.js) */
+[data-theme="editorial"] .galeri .container {
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+[data-theme="editorial"] .galeri .container h2 {
+    padding: 0 0 2rem;
+}
+
+[data-theme="editorial"] .galeri .container ul,
+[data-theme="editorial"] .galeri .container button {
+    display: none;
+}
+
+[data-theme="editorial"] .galeri .container figure {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.6rem 1rem;
+    margin-top: 0;
+    padding: 0.6rem;
+    overflow: visible;
+}
+
+[data-theme="editorial"] .galeri .container figure div {
+    background-color: #fff;
+    padding: 0.5rem 0.5rem 2rem;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    transform: rotate(-2deg);
+}
+
+[data-theme="editorial"] .galeri .container figure div:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+[data-theme="editorial"] .galeri .container figure div:nth-child(3n) {
+    transform: rotate(-1deg);
+}
+
+[data-theme="editorial"] .galeri .container figure img {
+    display: block;
+    height: 11rem;
+    border-radius: 0;
+}
+
+/* wishes */
+[data-theme="editorial"] .wishas div:nth-of-type(1) > div figure,
+[data-theme="editorial"] .wishas > div:nth-of-type(2),
+[data-theme="editorial"] .wishas > div:nth-of-type(3) {
+    border: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
+    background-color: var(--paper);
+}
+
+[data-theme="editorial"] .wishas div:nth-of-type(2) > form input,
+[data-theme="editorial"] .wishas div:nth-of-type(2) > form select,
+[data-theme="editorial"] .wishas div:nth-of-type(2) > form textarea {
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid var(--ink);
+    border-radius: 0;
+    padding: 0.6rem 0;
+}
+
+[data-theme="editorial"] .wishas div:nth-of-type(2) > form button {
+    border-radius: 0;
+}
+
+[data-theme="editorial"] .wishas div:nth-of-type(3) .button-grup {
+    border-radius: 0;
+}
+
+/* footer, navbar */
+[data-theme="editorial"] footer {
+    border-top: 1px solid var(--ink);
+}
+
+[data-theme="editorial"] footer h2 {
+    font-style: italic;
+}
+
+[data-theme="editorial"] header nav {
+    background-color: var(--paper);
+    border-top: 1px solid var(--ink);
+}
+
+@media screen and (min-width: 769px) {
+    [data-theme="editorial"] .bride .bride_couple ul {
+        gap: 3rem;
+    }
+
+    [data-theme="editorial"] .bride .bride_couple span {
+        top: 11rem;
+        right: -2.2rem;
+        font-size: 3rem;
+    }
+
+    [data-theme="editorial"] .galeri .container figure {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.4rem 1.6rem;
+    }
+
+    [data-theme="editorial"] .galeri .container figure img {
+        height: 16rem;
+    }
+}

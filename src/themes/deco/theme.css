@@ -1,0 +1,347 @@
+/* Art Deco (Classic & Elegant): black & gold, Gatsby fans, sunburst, stepped frames, chevron bands. */
+@import url('../_shared/flat-layout.css');
+@import url('https://fonts.googleapis.com/css2?family=Poiret+One&display=swap');
+
+[data-theme="deco"] {
+    --ink: #111111;
+    --ink-2: #161616;
+    --gold: #d4af37;
+    --champagne: #f3e5ab;
+    --ivory: #f5efe0;
+
+    --primary-font-color: var(--ivory);
+    --bg-color: var(--ink-2);
+    --surface: var(--ink);
+    --accent: var(--gold);
+    --on-accent: var(--ink);
+    --muted: var(--gold);
+    --welcome-bg: #0b0b0b;
+    --welcome-color: var(--ivory);
+    --font-script: 'Poiret One', sans-serif;
+
+    --fan: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='0' cy='0' r='20' fill='%23111111' stroke='%23d4af37' stroke-opacity='.18'/%3E%3Ccircle cx='0' cy='0' r='13' fill='none' stroke='%23d4af37' stroke-opacity='.14'/%3E%3Ccircle cx='0' cy='0' r='6' fill='none' stroke='%23d4af37' stroke-opacity='.12'/%3E%3Ccircle cx='40' cy='0' r='20' fill='%23111111' stroke='%23d4af37' stroke-opacity='.18'/%3E%3Ccircle cx='40' cy='0' r='13' fill='none' stroke='%23d4af37' stroke-opacity='.14'/%3E%3Ccircle cx='40' cy='0' r='6' fill='none' stroke='%23d4af37' stroke-opacity='.12'/%3E%3Ccircle cx='20' cy='20' r='20' fill='%23111111' stroke='%23d4af37' stroke-opacity='.18'/%3E%3Ccircle cx='20' cy='20' r='13' fill='none' stroke='%23d4af37' stroke-opacity='.14'/%3E%3Ccircle cx='20' cy='20' r='6' fill='none' stroke='%23d4af37' stroke-opacity='.12'/%3E%3Ccircle cx='0' cy='40' r='20' fill='%23111111' stroke='%23d4af37' stroke-opacity='.18'/%3E%3Ccircle cx='0' cy='40' r='13' fill='none' stroke='%23d4af37' stroke-opacity='.14'/%3E%3Ccircle cx='0' cy='40' r='6' fill='none' stroke='%23d4af37' stroke-opacity='.12'/%3E%3Ccircle cx='40' cy='40' r='20' fill='%23111111' stroke='%23d4af37' stroke-opacity='.18'/%3E%3Ccircle cx='40' cy='40' r='13' fill='none' stroke='%23d4af37' stroke-opacity='.14'/%3E%3Ccircle cx='40' cy='40' r='6' fill='none' stroke='%23d4af37' stroke-opacity='.12'/%3E%3C/svg%3E");
+    --sunburst: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='64' viewBox='0 0 120 64'%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='1.4'%3E%3Cpath d='M4 60 A56 56 0 0 1 116 60'/%3E%3Cpath d='M42.6 55.3 L9.8 46.5 M44.4 51 L15 34 M47.3 47.3 L23.2 23.2 M51 44.4 L34 15 M55.3 42.6 L46.5 9.8 M60 42 L60 8 M64.7 42.6 L73.5 9.8 M69 44.4 L86 15 M72.7 47.3 L96.8 23.2 M75.6 51 L105 34 M77.4 55.3 L110.2 46.5'/%3E%3Cpath d='M0 61.5 H120'/%3E%3C/g%3E%3Cpath d='M46 60 A14 14 0 0 1 74 60Z' fill='%23d4af37'/%3E%3C/svg%3E");
+    --frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='1.4'%3E%3Cpath d='M3 3 H45 V45 H3Z'/%3E%3Cpath d='M13 9 H35 V13 H39 V35 H35 V39 H13 V35 H9 V13 H13Z'/%3E%3C/g%3E%3Cpath d='M6 3 L9 6 L6 9 L3 6Z M42 3 L45 6 L42 9 L39 6Z M6 39 L9 42 L6 45 L3 42Z M42 39 L45 42 L42 45 L39 42Z' fill='%23d4af37'/%3E%3C/svg%3E");
+    --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14' viewBox='0 0 20 14'%3E%3Cpath d='M0 7 L10 1 L20 7 M0 13 L10 7 L20 13' fill='none' stroke='%23d4af37' stroke-width='1.4'/%3E%3C/svg%3E");
+    --divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='24' viewBox='0 0 200 24'%3E%3Cg stroke='%23d4af37' stroke-width='1.2'%3E%3Cpath d='M0 12 H74 M126 12 H200 M0 8 H40 M160 8 H200 M0 16 H40 M160 16 H200'/%3E%3C/g%3E%3Cpath d='M100 2 L110 12 L100 22 L90 12Z' fill='none' stroke='%23d4af37' stroke-width='1.4'/%3E%3Cpath d='M100 7 L105 12 L100 17 L95 12Z M82 8 L86 12 L82 16 L78 12Z M118 8 L122 12 L118 16 L114 12Z' fill='%23d4af37'/%3E%3C/svg%3E");
+}
+
+[data-theme="deco"] body {
+    background-image: var(--fan);
+    font-weight: 300;
+}
+
+/* chevron bands between sections */
+[data-theme="deco"] .welcome::before,
+[data-theme="deco"] .welcome::after,
+[data-theme="deco"] .home::after,
+[data-theme="deco"] .hadist::before,
+[data-theme="deco"] .hadist::after,
+[data-theme="deco"] footer::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 14px;
+    background: var(--chevron) repeat-x center / auto 14px;
+    pointer-events: none;
+}
+
+[data-theme="deco"] .welcome::before,
+[data-theme="deco"] .hadist::before,
+[data-theme="deco"] footer::before {
+    top: 6px;
+}
+
+[data-theme="deco"] .welcome::after,
+[data-theme="deco"] .home::after,
+[data-theme="deco"] .hadist::after {
+    bottom: 6px;
+    transform: scaleY(-1);
+}
+
+/* titles */
+[data-theme="deco"] .bride h3,
+[data-theme="deco"] .hadist h2,
+[data-theme="deco"] .time h2,
+[data-theme="deco"] .galeri .container h2,
+[data-theme="deco"] .galeri div:nth-of-type(2) h2,
+[data-theme="deco"] .wishas div:nth-of-type(1) h2,
+[data-theme="deco"] .wishas div:nth-of-type(2) h2 {
+    font-family: var(--font-script);
+    font-size: 2.2rem;
+    line-height: 1.3;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+[data-theme="deco"] .bride h3::after,
+[data-theme="deco"] .hadist h2::after,
+[data-theme="deco"] .time h2::after,
+[data-theme="deco"] .galeri .container h2::after,
+[data-theme="deco"] .wishas div:nth-of-type(1) h2::after,
+[data-theme="deco"] .wishas div:nth-of-type(2) h2::after {
+    content: '';
+    display: block;
+    width: 200px;
+    max-width: 100%;
+    height: 24px;
+    margin: 0.8rem auto 0;
+    background: var(--divider) center / contain no-repeat;
+}
+
+[data-theme="deco"] .welcome h2,
+[data-theme="deco"] .home h2 {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--champagne);
+}
+
+[data-theme="deco"] .welcome h2::before,
+[data-theme="deco"] .home h2::before {
+    content: '';
+    display: block;
+    width: 120px;
+    height: 64px;
+    margin: 0 auto 1rem;
+    background: var(--sunburst) center / contain no-repeat;
+}
+
+/* stepped deco frame on photos and cards */
+[data-theme="deco"] .welcome figure img,
+[data-theme="deco"] .home figure img,
+[data-theme="deco"] .bride .bride_couple li figure img {
+    width: 12rem;
+    height: 15rem;
+    border: 16px solid transparent;
+    border-image: var(--frame) 16 stretch;
+    border-radius: 0;
+    box-shadow: none;
+    background-color: var(--ink);
+}
+
+[data-theme="deco"] .hadist p,
+[data-theme="deco"] .time div:nth-of-type(1) div,
+[data-theme="deco"] .time div:nth-of-type(1) div:nth-of-type(2),
+[data-theme="deco"] .galeri .container,
+[data-theme="deco"] .wishas div:nth-of-type(1) > div figure,
+[data-theme="deco"] .wishas > div:nth-of-type(2),
+[data-theme="deco"] .wishas > div:nth-of-type(3) {
+    border: 16px solid transparent;
+    border-image: var(--frame) 16 stretch;
+    border-radius: 0;
+    box-shadow: none;
+    background-color: var(--ink-2);
+    background-clip: padding-box;
+}
+
+/* names */
+[data-theme="deco"] .welcome figure figcaption,
+[data-theme="deco"] .home figure figcaption,
+[data-theme="deco"] .bride .bride_couple li figure figcaption {
+    font-family: var(--font-script);
+    font-size: 2rem;
+    line-height: 1.3;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 1.2rem;
+}
+
+[data-theme="deco"] .bride .bride_couple span {
+    font-family: var(--font-script);
+    color: var(--gold);
+}
+
+[data-theme="deco"] .bride h2 {
+    color: var(--gold);
+}
+
+/* buttons: square, outlined, spaced caps */
+[data-theme="deco"] .home a,
+[data-theme="deco"] .time a,
+[data-theme="deco"] .welcome button,
+[data-theme="deco"] .galeri .container button:nth-of-type(3),
+[data-theme="deco"] .wishas div:nth-of-type(1) > div figure button,
+[data-theme="deco"] .wishas div:nth-of-type(2) > form button {
+    background-color: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 0;
+    padding: 0.7rem 1.6rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+[data-theme="deco"] .home a:hover,
+[data-theme="deco"] .time a:hover,
+[data-theme="deco"] .welcome button:hover,
+[data-theme="deco"] .galeri .container button:nth-of-type(3):hover,
+[data-theme="deco"] .wishas div:nth-of-type(1) > div figure button:hover,
+[data-theme="deco"] .wishas div:nth-of-type(2) > form button {
+    background-color: var(--gold);
+    color: var(--ink);
+}
+
+/* welcome & home */
+[data-theme="deco"] .welcome p span {
+    font-family: var(--font-script);
+    font-size: 1.6rem;
+    letter-spacing: 0.1em;
+    color: var(--champagne);
+}
+
+[data-theme="deco"] .home {
+    background-color: var(--ink);
+    background-image: var(--fan);
+}
+
+[data-theme="deco"] .home h3 {
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+[data-theme="deco"] .home .home-time {
+    gap: 0.9rem;
+    margin-top: 1.4rem;
+}
+
+[data-theme="deco"] .home .home-time div {
+    width: 3.6rem;
+    height: 4.6rem;
+    border: 1px solid var(--gold);
+    border-radius: 0;
+    outline: 1px solid var(--gold);
+    outline-offset: 3px;
+}
+
+[data-theme="deco"] .home .home-time div p {
+    font-family: var(--font-script);
+    font-size: 1.4rem;
+    color: var(--gold);
+}
+
+[data-theme="deco"] .home .home-time div p span {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.5rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ivory);
+}
+
+[data-theme="deco"] .home a {
+    margin: 1.6rem auto 1rem;
+}
+
+/* hadist */
+[data-theme="deco"] .hadist {
+    background-color: var(--ink-2);
+}
+
+[data-theme="deco"] .hadist p {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 1.4rem;
+}
+
+[data-theme="deco"] .hadist p span {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+/* time */
+[data-theme="deco"] .time div:nth-of-type(1) div h3 {
+    font-family: var(--font-script);
+    font-size: 1.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+}
+
+/* gallery */
+[data-theme="deco"] .galeri .container figure img,
+[data-theme="deco"] .galeri div:nth-of-type(2) > div img {
+    border-radius: 0;
+}
+
+[data-theme="deco"] .galeri div:nth-of-type(2) {
+    background-color: var(--ink);
+    background-image: var(--fan);
+}
+
+[data-theme="deco"] .galeri div:nth-of-type(2) > div {
+    border: 1px solid var(--gold);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+[data-theme="deco"] .galeri div:nth-of-type(2) button {
+    color: var(--gold);
+}
+
+/* wishes */
+[data-theme="deco"] .wishas {
+    background-color: var(--ink);
+}
+
+[data-theme="deco"] .wishas div:nth-of-type(2) > form input,
+[data-theme="deco"] .wishas div:nth-of-type(2) > form select,
+[data-theme="deco"] .wishas div:nth-of-type(2) > form textarea {
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid var(--gold);
+    border-radius: 0;
+    padding: 0.6rem 0.2rem;
+}
+
+[data-theme="deco"] .wishas option {
+    background-color: var(--ink);
+}
+
+[data-theme="deco"] .wishas hr {
+    border: none;
+    border-top: 1px solid var(--gold);
+}
+
+[data-theme="deco"] .wishas div:nth-of-type(3) .button-grup {
+    border-radius: 0;
+}
+
+[data-theme="deco"] .wishas div:nth-of-type(3) .button-grup > span {
+    background-color: #2a2a2a;
+}
+
+/* footer, navbar, audio */
+[data-theme="deco"] footer {
+    background-color: #0b0b0b;
+}
+
+[data-theme="deco"] footer h2 {
+    color: var(--gold);
+    letter-spacing: 0.08em;
+}
+
+[data-theme="deco"] header nav {
+    background-color: #0b0b0b;
+    border-top: 1px solid var(--gold);
+}
+
+[data-theme="deco"] header nav a {
+    color: var(--gold);
+}
+
+[data-theme="deco"] .audio button {
+    background-color: var(--ink);
+    border: 1px solid var(--gold);
+}
