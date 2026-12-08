@@ -46,7 +46,7 @@ export const data = {
   },
 
   link: {
-    calendar: "https://calendar.app.google/6dy3U1V85QqCwGHW7",
+    calendar: "https://calendar.app.google/AEMqxbkbt4fDTEZx8",
     map: "https://www.google.com/maps/dir/-6.2748246,106.8268098/hotel+ritz+carlton/@-6.2534754,106.8076584,14z/data=!3m1!4b1!4m9!4m8!1m1!4e1!1m5!1m1!1s0x2e69f3e53dc5171b:0x27a868ad3cd40c7d!2m2!1d106.827234!2d-6.2289029?entry=ttu&g_ep=EgoyMDI1MDIxMi4wIKXMDSoASAFQAw%3D%3D",
   },
 
@@ -90,7 +90,7 @@ export const data = {
 
   audio: "./src/assets/audio/wedding.mp3",
 
-  api: "https://script.google.com/macros/s/AKfycbyg6oxz5o9gKN_iw5qBSlxOsdAYrGGu_LDLTiY8W2SUpAiGNJ781inlI1DFQ86ULDhe/exec",
+  api: "https://script.google.com/macros/s/AKfycby48-GhRS5KtW1USH9Ds9eAsSygyjif0MP2yYVw0_ESPiwROjY_uPiGJdwHexCcHpdD9g/exec",
 
   navbar: [
     {
