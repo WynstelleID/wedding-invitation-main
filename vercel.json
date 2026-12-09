@@ -24,13 +24,52 @@
     {
       "src": "src/themes/**",
       "use": "@vercel/static"
+    },
+    {
+      "src": "src/*.js",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "src/services/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "src/utils/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "admin/**",
+      "use": "@vercel/static"
     }
   ],
   "routes": [
-    { "src": "/assets/styles/(.*)", "dest": "/src/assets/styles/$1" },
-    { "src": "/css/(.*)", "dest": "/src/css/$1" },
-    { "src": "/js/(.*)", "dest": "/src/js/$1" },
-    { "src": "/assets/(.*)", "dest": "/src/assets/$1" },
-    { "src": "/(.*)", "dest": "/index.html" }
+    {
+      "src": "/assets/styles/(.*)",
+      "dest": "/src/assets/styles/$1"
+    },
+    {
+      "src": "/css/(.*)",
+      "dest": "/src/css/$1"
+    },
+    {
+      "src": "/js/(.*)",
+      "dest": "/src/js/$1"
+    },
+    {
+      "src": "/assets/(.*)",
+      "dest": "/src/assets/$1"
+    },
+    {
+      "src": "/admin/?",
+      "dest": "/admin/index.html"
+    },
+    {
+      "src": "/admin/(.*)",
+      "dest": "/admin/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
   ]
 }

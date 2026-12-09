@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link rel="shortcut icon" href="/public/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+    <title>Dashboard Undangan</title>
+  </head>
+  <body>
+    <section id="login" hidden>
+      <form id="login-form" class="card narrow">
+        <h1>Dashboard Undangan</h1>
+        <label>Email <input type="email" name="email" autocomplete="username" required /></label>
+        <label>Password <input type="password" name="password" autocomplete="current-password" required /></label>
+        <button type="submit">Masuk</button>
+        <p class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="list" hidden>
+      <header class="bar">
+        <h1>Undangan</h1>
+        <div>
+          <button type="button" id="new">+ Undangan baru</button>
+          <button type="button" id="logout" class="ghost">Keluar</button>
+        </div>
+      </header>
+      <div class="card">
+        <table>
+          <thead>
+            <tr><th>Link</th><th>Mempelai</th><th>Akad / Pemberkatan</th><th>Tema</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="editor" hidden>
+      <header class="bar">
+        <button type="button" id="back" class="ghost">&larr; Kembali</button>
+        <h1 id="editor-title"></h1>
+        <a id="open-link" target="_blank" rel="noopener">Buka undangan &nearr;</a>
+      </header>
+
+      <form id="invitation-form">
+        <fieldset class="card">
+          <legend>Umum</legend>
+          <label>Slug (link undangan)
+            <input name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="raden-dhanika" />
+            <small>Huruf kecil, angka dan tanda minus. Link: /slug?to=Nama%20Tamu</small>
+          </label>
+          <label>Tema <select name="theme"></select></label>
+          <label>Agama <select name="religion"></select></label>
+          <label class="wide">URL Apps Script (daftar tamu & ucapan)
+            <input name="api" type="url" required placeholder="https://script.google.com/macros/s/.../exec" />
+            <small>Satu Google Sheet + Apps Script per klien, lihat README.</small>
+          </label>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Mempelai pria</legend>
+          <label>Nama lengkap <input name="L.name" required /></label>
+          <label>Anak ke <input name="L.child" placeholder="Putra ke 1" /></label>
+          <label>Nama ayah <input name="L.father" /></label>
+          <label>Nama ibu <input name="L.mother" /></label>
+          <div class="media"><img data-preview="L.image" alt="" /><label>Foto <input type="file" accept="image/*" data-media="L.image" /></label></div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Mempelai wanita</legend>
+          <label>Nama lengkap <input name="P.name" required /></label>
+          <label>Anak ke <input name="P.child" placeholder="Putri ke 1" /></label>
+          <label>Nama ayah <input name="P.father" /></label>
+          <label>Nama ibu <input name="P.mother" /></label>
+          <div class="media"><img data-preview="P.image" alt="" /><label>Foto <input type="file" accept="image/*" data-media="P.image" /></label></div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Foto berdua</legend>
+          <div class="media"><img data-preview="couple" alt="" /><label>Foto <input type="file" accept="image/*" data-media="couple" /></label></div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Akad / Pemberkatan</legend>
+          <label>Tanggal <input type="date" name="marriage.date" required /></label>
+          <label>Mulai <input type="time" name="marriage.start" required /></label>
+          <label>Selesai <input name="marriage.finish" placeholder="Selesai" /></label>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Resepsi</legend>
+          <label>Tanggal <input type="date" name="reception.date" required /></label>
+          <label>Mulai <input type="time" name="reception.start" required /></label>
+          <label>Selesai <input name="reception.finish" placeholder="Selesai" /></label>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Lokasi & link</legend>
+          <label class="wide">Alamat <textarea name="address" rows="2" required></textarea></label>
+          <label class="wide">Link Google Maps <input type="url" name="map" /></label>
+          <label class="wide">Link Google Calendar <input type="url" name="calendar" /></label>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Galeri</legend>
+          <div class="gallery wide"></div>
+          <label class="wide">Tambah foto <input type="file" accept="image/*" multiple id="gallery-input" /></label>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Rekening (Love Gift)</legend>
+          <div class="banks wide"></div>
+          <div class="wide"><button type="button" id="add-bank" class="ghost">+ Rekening</button></div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Musik</legend>
+          <div class="media wide"><audio data-preview="audio" controls></audio><label>File musik (kosong = musik bawaan) <input type="file" accept="audio/*" data-media="audio" /></label></div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit">Simpan</button>
+          <p id="status" role="status"></p>
+        </div>
+      </form>
+    </section>
+
+    <script type="module" src="/admin/admin.js"></script>
+  </body>
+</html>
