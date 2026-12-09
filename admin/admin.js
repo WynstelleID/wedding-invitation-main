@@ -25,6 +25,11 @@ let current = {data: {}};
 let media = {};
 let gallery = [];
 let banks = [];
+const rows = {story: [], rundown: []};
+const ROW_FIELDS = {
+    story: [['date', 'Tahun'], ['title', 'Judul'], ['text', 'Cerita']],
+    rundown: [['time', 'Jam'], ['title', 'Acara'], ['text', 'Keterangan (opsional)']],
+};
 
 const setStatus = (message, ok = false) => {
     status.textContent = message;
@@ -161,6 +166,20 @@ const openEditor = (row = {data: {}}) => {
     field('map').value = data.link?.map ?? '';
     field('calendar').value = data.link?.calendar ?? '';
 
+    field('mapEmbed').checked = data.mapEmbed !== false;
+    field('stream.url').value = data.stream?.url ?? '';
+    field('stream.text').value = data.stream?.text ?? '';
+    field('video').value = data.video ?? '';
+    field('coHosts').value = (data.coHosts ?? []).join('\n');
+    field('gift.name').value = data.giftAddress?.name ?? '';
+    field('gift.phone').value = data.giftAddress?.phone ?? '';
+    field('gift.address').value = data.giftAddress?.address ?? '';
+    field('checkin').checked = Boolean(data.checkin);
+    for (const key of Object.keys(rows)) {
+        rows[key] = (data[key] ?? []).map((item) => ({...item}));
+        renderRows(key);
+    }
+
     gallery = (data.galeri ?? []).map(({image}) => image);
     banks = (data.bank ?? []).map(({name, icon, rekening}) => ({name, icon, rekening}));
     setMedia('audio', data.audio === DEFAULT_AUDIO ? '' : data.audio);
@@ -264,6 +283,30 @@ $('#add-bank').addEventListener('click', () => {
     renderBanks();
 });
 
+/* story & rundown rows */
+
+const renderRows = (key) => {
+    const container = $(`[data-rows="${key}"]`, form);
+    container.replaceChildren(...rows[key].map((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'row';
+        row.innerHTML = ROW_FIELDS[key].map(([name, label]) =>
+            `<input placeholder="${label}" aria-label="${label}" data-field="${name}" value="${escapeHtml(item[name])}" />`).join('') +
+            '<button type="button" class="danger" aria-label="Hapus baris">×</button>';
+        row.querySelectorAll('input').forEach((input) => input.addEventListener('input', () => item[input.dataset.field] = input.value));
+        $('button', row).addEventListener('click', () => {
+            rows[key].splice(index, 1);
+            renderRows(key);
+        });
+        return row;
+    }));
+};
+
+form.querySelectorAll('[data-add-row]').forEach((button) => button.addEventListener('click', () => {
+    rows[button.dataset.addRow].push({});
+    renderRows(button.dataset.addRow);
+}));
+
 /* save */
 
 const toEvent = (key) => {
@@ -288,6 +331,10 @@ const toPerson = (key, id) => ({
     image: media[`${key}.image`],
 });
 
+const cleanRows = (key) => rows[key]
+    .map((item) => Object.fromEntries(Object.entries(item).map(([name, value]) => [name, String(value ?? '').trim()])))
+    .filter((item) => item.title);
+
 // Keeps fields the form does not edit (e.g. greeting overrides) from the saved record.
 const buildData = () => ({
     ...current.data,
@@ -300,6 +347,16 @@ const buildData = () => ({
     galeri: gallery.map((image, index) => ({id: index + 1, image})),
     bank: banks.filter((bank) => bank.rekening).map((bank, index) => ({id: index + 1, ...bank})),
     audio: media.audio || DEFAULT_AUDIO,
+    mapEmbed: field('mapEmbed').checked,
+    story: cleanRows('story'),
+    rundown: cleanRows('rundown'),
+    stream: field('stream.url').value.trim() ? {url: field('stream.url').value.trim(), text: field('stream.text').value.trim()} : undefined,
+    video: field('video').value.trim() || undefined,
+    coHosts: field('coHosts').value.split('\n').map((line) => line.trim()).filter(Boolean),
+    giftAddress: field('gift.address').value.trim()
+        ? {name: field('gift.name').value.trim(), phone: field('gift.phone').value.trim(), address: field('gift.address').value.trim()}
+        : undefined,
+    checkin: field('checkin').checked,
 });
 
 form.addEventListener('submit', async (event) => {

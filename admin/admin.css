@@ -206,9 +206,27 @@ legend {
     border-radius: 999px;
 }
 
-.banks {
+.banks, .rows {
     display: grid;
     gap: 0.6rem;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 8rem 1fr 2fr auto;
+    gap: 0.6rem;
+    align-items: start;
+}
+
+label.check {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 500;
+}
+
+label.check input {
+    width: auto;
 }
 
 .bank-row {
@@ -229,7 +247,7 @@ legend {
 }
 
 @media (max-width: 640px) {
-    .bank-row {
+    .bank-row, .row {
         grid-template-columns: 1fr 1fr;
     }
 

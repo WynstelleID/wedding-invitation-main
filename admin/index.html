@@ -101,6 +101,44 @@
           <label class="wide">Alamat <textarea name="address" rows="2" required></textarea></label>
           <label class="wide">Link Google Maps <input type="url" name="map" /></label>
           <label class="wide">Link Google Calendar <input type="url" name="calendar" /></label>
+          <label class="check wide"><input type="checkbox" name="mapEmbed" checked /> Tampilkan peta di undangan</label>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Kisah Kami (opsional)</legend>
+          <div class="rows wide" data-rows="story"></div>
+          <div class="wide"><button type="button" class="ghost" data-add-row="story">+ Cerita</button></div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Susunan Acara (opsional)</legend>
+          <div class="rows wide" data-rows="rundown"></div>
+          <div class="wide"><button type="button" class="ghost" data-add-row="rundown">+ Acara</button></div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Live Streaming & Video (opsional)</legend>
+          <label class="wide">Link live streaming (YouTube, Zoom, Instagram) <input type="url" name="stream.url" /></label>
+          <label class="wide">Teks streaming <input name="stream.text" placeholder="Bagi yang berhalangan hadir, saksikan acara kami secara langsung." /></label>
+          <label class="wide">Link video YouTube <input type="url" name="video" placeholder="https://www.youtube.com/watch?v=..." /></label>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Turut Mengundang (opsional)</legend>
+          <label class="wide">Satu nama per baris <textarea name="coHosts" rows="4" placeholder="Keluarga Besar Bapak ..."></textarea></label>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Kirim Kado (opsional)</legend>
+          <label>Nama penerima <input name="gift.name" /></label>
+          <label>No. HP <input name="gift.phone" inputmode="tel" /></label>
+          <label class="wide">Alamat pengiriman <textarea name="gift.address" rows="2"></textarea></label>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Check-in Tamu</legend>
+          <label class="check wide"><input type="checkbox" name="checkin" /> Tampilkan QR check-in untuk setiap tamu</label>
+          <small class="wide">Penerima tamu scan QR dengan kamera HP. Atur PIN di Apps Script klien: Project Settings &gt; Script Properties &gt; <code>CHECKIN_PIN</code>.</small>
         </fieldset>
 
         <fieldset class="card">

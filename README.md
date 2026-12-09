@@ -192,7 +192,7 @@ then serves every client: `https://your-site.netlify.app/<slug>?to=Nama%20Tamu`.
    ![Spreadsheet Table](src/assets/images/readme5.png)
    The table consists of (id, name, status, message, date, color)
 
-   Add a second sheet named `guests` for the guest list. Put one guest name per row in **column A**. Row 1 is the header and is ignored. See [Guest List](#guest-list) below.
+   Add a second sheet named `guests` for the guest list. Put one guest name per row in **column A**. Row 1 is the header and is ignored. See [Guest List](#guest-list) below. Column B (`check-in`) is filled with the arrival time when you use [QR Check-in](#qr-check-in).
 
 3. **Add Google Apps Script**:
    - Open the Google Sheets file, go to Extensions > Apps Script, and add the following code:
@@ -220,8 +220,51 @@ then serves every client: `https://your-site.netlify.app/<slug>?to=Nama%20Tamu`.
      return match ? String(match[0]) : null;
    };
 
+   // QR check-in: writes the arrival time in column B of the guests sheet.
+   // Set the PIN in Project Settings > Script Properties > CHECKIN_PIN.
+   const checkIn = (name, pin) => {
+     const expected =
+       PropertiesService.getScriptProperties().getProperty("CHECKIN_PIN");
+     if (!expected || pin !== expected) {
+       return { status: 401, message: "PIN salah" };
+     }
+
+     const sheet =
+       SpreadsheetApp.getActiveSpreadsheet().getSheetByName(GUEST_SHEET_NAME);
+     const rows = sheet.getDataRange().getValues();
+     const index = rows.findIndex(
+       ([guest], i) => i > 0 && guest && normalize(guest) === normalize(name),
+     );
+     if (index < 0) return { status: 404, message: "Tamu tidak terdaftar" };
+
+     const timeZone = Session.getScriptTimeZone();
+     const [guest, arrived] = rows[index];
+     if (arrived) {
+       const checkedInAt =
+         arrived instanceof Date
+           ? Utilities.formatDate(arrived, timeZone, "HH:mm")
+           : String(arrived);
+       return { status: 200, guest: String(guest), checkedInAt, already: true };
+     }
+
+     const now = new Date();
+     sheet.getRange(index + 1, 2).setValue(now);
+     return {
+       status: 200,
+       guest: String(guest),
+       checkedInAt: Utilities.formatDate(now, timeZone, "HH:mm"),
+       already: false,
+     };
+   };
+
    const doGet = (e) => {
      try {
+       if ("checkin" in e.parameter) {
+         return ContentService.createTextOutput(
+           JSON.stringify(checkIn(e.parameter.checkin, e.parameter.pin)),
+         ).setMimeType(ContentService.MimeType.JSON);
+       }
+
        if ("to" in e.parameter) {
          const response = {
            status: 200,
@@ -340,6 +383,20 @@ Only invited guests can open the invitation. If a visitor changes the name in th
    Matching ignores upper/lower case and extra spaces, so `?to=budi  santoso` also works. The name shown on the invitation and pre-filled in the wishes form is taken from the sheet.
 
 3. **Add guests any time.** Changes in the sheet go live immediately, with no redeploy. To let your partner or family add their own guests, share the spreadsheet with them as **Editor**.
+
+### QR Check-in
+
+Turn on **Check-in Tamu** in the dashboard (or `checkin: true` in `data.js`). Each guest then sees a QR code in their
+invitation. At the venue, the reception desk scans it with the phone camera. It opens `/checkin.html`, which saves the
+arrival time in column B of the `guests` sheet and shows "Selamat datang, <name>". Scanning twice shows the first
+check-in time. Guests without a QR can be checked in by typing their name on the same page.
+
+1. Update the client's Apps Script with the code above (it adds `checkIn`), then **Deploy > Manage deployments >
+   edit > New version**.
+2. In Apps Script, go to **Project Settings > Script Properties > Add script property**. Name: `CHECKIN_PIN`, value:
+   any PIN for the reception desk. Without it, every check-in is refused.
+3. On the reception phone, scan the first QR (or open `/checkin.html?id=<slug>`) and enter the PIN once. The phone
+   remembers it.
 
 > **Note:** The guest list stays private. The site only asks the Apps Script whether one name is invited. Anyone who knows an invited guest's name can still open that guest's invitation.
 
