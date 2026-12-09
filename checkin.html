@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link rel="shortcut icon" href="/public/favicon.ico" type="image/x-icon" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+    <link rel="stylesheet" href="/src/checkin/checkin.css" />
+    <title>Check-in Tamu</title>
+  </head>
+  <body>
+    <main class="checkin-page">
+      <header>
+        <p class="eyebrow">Check-in tamu</p>
+        <h1 id="couple">&nbsp;</h1>
+      </header>
+
+      <div id="result" class="card result" hidden>
+        <i class="bx" aria-hidden="true"></i>
+        <h2></h2>
+        <p></p>
+      </div>
+
+      <form id="pin-form" class="card" hidden>
+        <label>PIN penerima tamu
+          <input name="pin" type="password" inputmode="numeric" autocomplete="off" required />
+          <small>Atur PIN di Apps Script klien (Script Properties &gt; CHECKIN_PIN). Disimpan di HP ini.</small>
+        </label>
+        <button type="submit">Simpan PIN</button>
+      </form>
+
+      <form id="manual-form" class="card" hidden>
+        <label>Check-in manual (tamu tanpa QR)
+          <input name="guest" placeholder="Nama tamu sesuai daftar" required />
+        </label>
+        <button type="submit">Check-in</button>
+        <button type="button" id="forget-pin" class="ghost">Ganti PIN</button>
+      </form>
+    </main>
+
+    <script type="module" src="/src/checkin/checkin.js"></script>
+  </body>
+</html>

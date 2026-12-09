@@ -1,0 +1,263 @@
+/*
+ * Optional sections (love story, rundown, streaming, check-in, video, turut mengundang) and extras inside existing
+ * sections (map embed, gift address). Styled with theme variables so every theme picks them up; a theme can tune them
+ * with --title-*, --divider, --card-* and --button-* (see src/themes/_shared/theme-kit.css).
+ */
+.extra {
+    position: relative;
+    padding: 5rem 1.4rem;
+    text-align: center;
+}
+
+.extra > h2 {
+    font-family: var(--title-font, var(--font-script));
+    font-size: var(--title-size, 2.6rem);
+    font-weight: var(--title-weight, 400);
+    line-height: 1.2;
+    letter-spacing: var(--title-spacing, normal);
+    text-transform: var(--title-transform, none);
+    color: var(--title-color, var(--accent));
+}
+
+.extra > h2::after {
+    content: '';
+    display: block;
+    width: 160px;
+    height: 24px;
+    margin: 0.8rem auto 0;
+    background-image: var(--divider, none);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: var(--divider-size, contain);
+}
+
+.extra > p {
+    max-width: 36rem;
+    margin: 0.4rem auto 0;
+}
+
+.extra-card,
+.story-list li,
+.rundown-list li,
+.checkin-card,
+.cohosts-list,
+.gift-address {
+    background-color: var(--card-bg, var(--surface));
+    border: var(--card-border, 1px solid color-mix(in srgb, var(--muted) 40%, transparent));
+    border-radius: var(--card-radius, 12px);
+    box-shadow: var(--card-shadow, none);
+}
+
+.extra-button,
+.gift-address button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.6rem;
+    padding: 0.6rem 1.4rem;
+    font: inherit;
+    font-family: var(--button-font, inherit);
+    text-transform: var(--button-transform, none);
+    letter-spacing: var(--button-spacing, normal);
+    color: var(--button-color, var(--on-accent));
+    background: var(--button-bg, var(--accent));
+    border: var(--button-border, none);
+    border-radius: var(--button-radius, 999px);
+    box-shadow: var(--button-shadow, none);
+    cursor: pointer;
+}
+
+.extra-button i {
+    font-size: 1.2rem;
+}
+
+/* love story: vertical timeline */
+.story-list {
+    list-style: none;
+    max-width: 36rem;
+    margin: 2.4rem auto 0;
+    display: grid;
+    gap: 1.4rem;
+    position: relative;
+}
+
+.story-list::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    border-left: 1px dashed color-mix(in srgb, var(--muted) 70%, transparent);
+}
+
+.story-list li {
+    position: relative;
+    padding: 1.4rem;
+}
+
+.story-list li span {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.story-list li h3 {
+    font-family: var(--title-font, var(--font-script));
+    font-size: 1.8rem;
+    font-weight: var(--title-weight, 400);
+    line-height: 1.2;
+    margin: 0.3rem 0;
+    color: var(--title-color, var(--accent));
+}
+
+/* rundown */
+.rundown-list {
+    list-style: none;
+    max-width: 32rem;
+    margin: 2.4rem auto 0;
+    display: grid;
+    gap: 0.8rem;
+    text-align: left;
+}
+
+.rundown-list li {
+    display: grid;
+    grid-template-columns: 4.6rem 1fr;
+    gap: 1rem;
+    align-items: start;
+    padding: 1rem 1.2rem;
+}
+
+.rundown-list time {
+    font-weight: 600;
+    color: var(--title-color, var(--accent));
+}
+
+.rundown-list h3 {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.rundown-list p {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    line-height: 1.5;
+}
+
+/* check-in card */
+.checkin-card {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 1.6rem;
+    padding: 1.4rem 1.6rem;
+}
+
+.checkin-qr svg,
+.checkin-qr img {
+    display: block;
+    width: 12rem;
+    height: 12rem;
+    padding: 0.6rem;
+    background-color: #fff;
+    border-radius: 8px;
+}
+
+.checkin-card figcaption {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* video & map */
+.video-frame,
+.map-embed {
+    max-width: 40rem;
+    margin: 2rem auto 0;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--card-radius, 12px);
+    overflow: hidden;
+    background-color: color-mix(in srgb, var(--muted) 20%, transparent);
+}
+
+.map-embed {
+    aspect-ratio: 4 / 3;
+    margin-top: 1.6rem;
+}
+
+.video-frame iframe,
+.map-embed iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* turut mengundang */
+.cohosts-list {
+    list-style: none;
+    max-width: 32rem;
+    margin: 2rem auto 0;
+    padding: 1.6rem;
+    display: grid;
+    gap: 0.5rem;
+}
+
+/* gift address inside Love Gift */
+.gift-address {
+    max-width: 24rem;
+    margin: 1rem auto 0;
+    padding: 1.4rem;
+    text-align: center;
+}
+
+.gift-address h3 {
+    font-family: var(--title-font, var(--font-script));
+    font-size: 1.6rem;
+    font-weight: var(--title-weight, 400);
+    color: var(--title-color, var(--accent));
+}
+
+.gift-address p {
+    margin-top: 0.4rem;
+    white-space: pre-line;
+}
+
+.gift-address button {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+}
+
+/* classic: the next section is pulled up over the waves, keep room for it */
+[data-theme="classic"] .extra:has(+ .galeri) {
+    padding-bottom: 9rem;
+}
+
+@media screen and (min-width: 769px) {
+    .extra {
+        padding: 6rem max(2rem, calc(50% - 30rem));
+    }
+
+    .story-list {
+        max-width: 48rem;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 3rem;
+    }
+
+    .story-list li:nth-child(even) {
+        transform: translateY(3rem);
+    }
+
+    .story-list li {
+        margin-bottom: 1.4rem;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .story-list::before {
+        display: none;
+    }
+}

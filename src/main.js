@@ -6,20 +6,12 @@ import {wishas} from "./js/wishas.js";
 import {navbar} from "./js/navbar.js";
 import {welcome} from "./js/welcome.js";
 import {greeting} from "./js/greeting.js";
+import {extras} from "./js/extras.js";
+import {checkinCard} from "./js/checkin-card.js";
 import {data} from "./assets/data/data.js";
 import {getQueryParameter} from "./utils/helper.js";
 import {themeScripts} from "./themes/registry.js";
-import {loadInvitation} from "./services/invitationService.js";
-import {site} from "./assets/data/site.js";
-import {demo} from "./assets/data/demo.js";
-
-// Client slug from the dashboard: /raden-dhanika?to=Budi (or ?id=raden-dhanika when there is no rewrite, e.g. local).
-// Without a slug the page uses src/assets/data/data.js as before.
-const PAGE_NAMES = ['index', 'invitation'];
-const getSlug = () => {
-    const slug = getQueryParameter('id') || location.pathname.split('/').filter(Boolean)[0]?.replace(/\.html$/, '');
-    return PAGE_NAMES.includes(slug) ? undefined : slug;
-};
+import {loadData} from "./services/loadData.js";
 
 // The page stays hidden (see global.css) until the theme stylesheet has loaded.
 const applyTheme = (theme) => new Promise((resolve) => {
@@ -42,21 +34,14 @@ const showNotFound = () => {
 };
 
 const start = async () => {
-    const slug = getSlug();
-    if (slug === site.demoSlug) {
-        Object.assign(data, demo);
-    } else if (slug) {
-        const invitation = await loadInvitation(slug).catch(() => null);
-        if (!invitation) return showNotFound();
-        Object.assign(data, invitation);
-    }
+    if (!await loadData()) return showNotFound();
 
     // ?theme= overrides data.theme so one deploy can demo every template.
     const theme = await applyTheme(getQueryParameter('theme') || data.theme || 'classic');
     AOS.init();
 
     const {sections = {}} = await (themeScripts[theme]?.() ?? {});
-    const render = {greeting, welcome, navbar, home, bride, time, galeri, wishas, ...sections};
+    const render = {greeting, welcome, navbar, home, bride, time, extras, checkinCard, galeri, wishas, ...sections};
     Object.values(render).forEach((section) => section());
 };
 

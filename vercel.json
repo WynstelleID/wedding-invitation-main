@@ -48,6 +48,14 @@
     {
       "src": "src/landing/**",
       "use": "@vercel/static"
+    },
+    {
+      "src": "checkin.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "src/checkin/**",
+      "use": "@vercel/static"
     }
   ],
   "routes": [

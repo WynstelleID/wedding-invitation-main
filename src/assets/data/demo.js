@@ -65,6 +65,41 @@ export const demo = {
 
   audio: "/src/assets/audio/wedding.mp3",
 
+  checkin: true,
+
+  story: [
+    { date: "2019", title: "Pertama Bertemu", text: "Kami bertemu di sebuah acara kampus dan langsung akrab karena hobi yang sama." },
+    { date: "2022", title: "Mulai Bersama", text: "Setelah lama berteman, kami memutuskan untuk melangkah lebih serius." },
+    { date: "2026", title: "Lamaran", text: "Dengan restu kedua keluarga, kami resmi bertunangan." },
+  ],
+
+  rundown: [
+    { time: "08.00", title: "Akad Nikah", text: "Khusus keluarga dan kerabat dekat" },
+    { time: "11.00", title: "Penyambutan Tamu" },
+    { time: "11.30", title: "Prosesi Adat" },
+    { time: "12.00", title: "Makan Siang & Hiburan" },
+    { time: "14.00", title: "Foto Bersama" },
+  ],
+
+  stream: {
+    url: "https://www.youtube.com/@youtube/streams",
+    text: "Bagi yang berhalangan hadir, saksikan akad nikah kami secara langsung.",
+  },
+
+  video: "https://www.youtube.com/watch?v=jfKfPfyJRdk",
+
+  coHosts: [
+    "Keluarga Besar Bapak Hendra Wijaya",
+    "Keluarga Besar Bapak Budi Santoso",
+    "Rekan-rekan Kantor",
+  ],
+
+  giftAddress: {
+    name: "Nadia Putri",
+    phone: "0812-0000-0000",
+    address: "Jl. Melati No. 10, Kebayoran Baru, Jakarta Selatan 12110",
+  },
+
   wishes: [
     { id: 1, name: "Rizky Ramadhan", status: "Hadir", message: "Selamat menempuh hidup baru, semoga menjadi keluarga yang sakinah, mawaddah, warahmah.", date: "2026-12-08 19:30", color: "#c97b63" },
     { id: 2, name: "Dewi Anggraini", status: "Hadir", message: "Bahagia selalu Arya & Nadia! Ditunggu di hari H.", date: "2026-12-07 10:15", color: "#7a9a6d" },
