@@ -3,7 +3,7 @@
 - **Data Storage**: Uses Google Sheets API for storing and managing invitation data.
 - **Responsive Design**: Optimized for various screen sizes.
 - **Guest List**: Only guests listed in the `guests` sheet of your Google Sheets file can open the invitation.
-- **Themes**: 11 designs (colors, fonts, ornaments and layout), picked with one line in `data.js`. See [Themes](#themes).
+- **Themes**: 19 designs (colors, fonts, ornaments and layout), picked with one line in `data.js`. See [Themes](#themes).
 - **Landing Page**: The home page (`/`) presents the service with all themes, live demos and a WhatsApp order button.
   See [Landing Page](#landing-page).
 - **Dashboard**: Create and edit invitations for many clients at `/admin`, with photo and music upload. Each client
@@ -59,6 +59,14 @@ theme: "batik",
 | `minimal`   | Modern & Minimalist | Sand & charcoal, thin serif type, no ornaments                                           |
 | `filmstrip` | Modern & Playful    | Dark cinema, marquee lights, flip-clock countdown, ticket-style events, film strip gallery |
 | `coquette`  | Playful & Whimsical | Pink gingham, bows, pearl-ring photos, stitched cards, scalloped edges                   |
+| `minang`    | Cultural & Heritage | Red, black & gold, songket pattern, rumah gadang roof, pucuak rabuang border             |
+| `bali`      | Cultural & Heritage | Teak & terracotta, frangipani, palm fronds, candi bentar gate                            |
+| `celestial` | Classic & Elegant   | Midnight sky, stars, moon phases, gold constellations                                    |
+| `watercolor`| Garden & Nature     | Soft watercolor washes and pastel flowers                                                |
+| `mediterranean` | Garden & Nature | Azure tiles, lemons, white arches                                                       |
+| `ocean`     | Garden & Nature     | Sea blue & sand, waves, shells, bubble countdown                                         |
+| `rustic`    | Garden & Nature     | Kraft paper, wood, twine, baby's breath, taped polaroid photos                           |
+| `arcade`    | Playful & Whimsical | Neon pixels, scanlines, synthwave grid, "press start" button                             |
 
 **Preview a theme** without editing `data.js` by adding `&theme=<name>` to the invitation link:
 
@@ -78,8 +86,26 @@ An unknown name falls back to `classic`.
    `@import`.
 3. Prefix every rule with `[data-theme="<name>"]` and override the CSS variables from
    `src/assets/styles/global.css` (`--bg-color`, `--surface`, `--accent`, `--font-body`, `--font-script`, ...).
-4. Only if the theme needs different HTML for a section, add it to `src/themes/registry.js`. The `editorial` and
+   Faster: also import `../_shared/theme-kit.css` and only set its variables (title, photo, button, card, band,
+   ornaments). The list of variables is at the top of that file; `bali` or `ocean` are short examples.
+4. Add the name to `themeNames` in `src/themes/registry.js` and to the list in `src/landing/landing.js`.
+5. Only if the theme needs different HTML for a section, add it to `themeScripts` in `src/themes/registry.js`. The `editorial` and
    `filmstrip` gallery renderer in `src/themes/_shared/gallery-all.js` is an example.
+
+### Optional Sections
+
+Fill these in the dashboard, or add them to `data.js`. A section stays hidden while it has no data.
+
+```javascript
+story: [{ date: "2019", title: "Pertama Bertemu", text: "..." }],     // Kisah Kami timeline
+rundown: [{ time: "08.00", title: "Akad Nikah", text: "Keluarga" }], // Susunan Acara
+stream: { url: "https://youtube.com/...", text: "Saksikan live" },  // Live Streaming button
+video: "https://www.youtube.com/watch?v=...",                        // YouTube video
+coHosts: ["Keluarga Besar Bapak ..."],                               // Turut Mengundang
+giftAddress: { name: "...", phone: "...", address: "..." },          // Kirim Kado, with a copy button
+mapEmbed: false,                                                     // hide the embedded map (shown by default)
+checkin: true,                                                       // QR check-in card, see QR Check-in
+```
 
 ### Religion & Greeting
 

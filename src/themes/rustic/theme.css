@@ -1,0 +1,100 @@
+/* Rustic Kraft: kraft paper, wood, twine, baby's breath and polaroid photos. */
+@import url('../_shared/flat-layout.css');
+@import url('../_shared/theme-kit.css');
+@import url('https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Kaushan+Script&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+
+[data-theme="rustic"] {
+    --kraft: #e9dcc6;
+    --wood: #7a5536;
+    --paper: #faf4e8;
+    --sage: #8c9a75;
+    --twine: #b48a5a;
+
+    --primary-font-color: #4a3826;
+    --bg-color: var(--kraft);
+    --surface: var(--paper);
+    --accent: var(--wood);
+    --on-accent: var(--paper);
+    --muted: var(--twine);
+    --welcome-bg: #5b3f28;
+    --welcome-color: var(--paper);
+    --font-body: 'Lora', serif;
+    --font-script: 'Kaushan Script', cursive;
+
+    --kraft-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    --planks: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 92px), var(--kraft-noise);
+    --title-font: 'Amatic SC', cursive;
+    --title-size: 3rem;
+    --title-weight: 700;
+    --title-color: var(--wood);
+    --title-spacing: 0.04em;
+    --label-color: var(--twine);
+    --welcome-label: #e9cfa5;
+    --divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='24' viewBox='0 0 160 24'%3E%3Cpath d='M4 12 Q8 18 12 12 Q24 6 28 12 Q40 18 44 12 Q56 6 60 12 Q72 18 76 12 Q88 6 92 12 Q104 18 108 12 Q120 6 124 12 Q136 18 140 12' stroke='%23b48a5a' stroke-width='2' fill='none'/%3E%3Cpath d='M80 12 C70 2 62 6 66 12 C62 18 70 22 80 12 C90 2 98 6 94 12 C98 18 90 22 80 12Z' fill='%23faf4e8' stroke='%23b48a5a' stroke-width='2'/%3E%3Cpath d='M80 12 L74 22 M80 12 L86 22' stroke='%23b48a5a' stroke-width='2'/%3E%3C/svg%3E");
+    --page-image: var(--kraft-noise);
+    --welcome-image: var(--planks);
+    --home-bg: var(--kraft);
+    --home-image: var(--kraft-noise);
+    --corner-ornament: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170' %3E%3Cpath d='M0 170 Q35.9 123 89.8 76' stroke='%238c9a75' stroke-width='1.6' fill='none'/%3E%3Cpath d='M0 170 Q18.6 104.5 46.6 39' stroke='%238c9a75' stroke-width='1.6' fill='none'/%3E%3Cpath d='M0 170 Q53.2 114.3 133.1 58.7' stroke='%238c9a75' stroke-width='1.6' fill='none'/%3E%3Cpath d='M0 170 Q23.8 123 59.5 75.9' stroke='%238c9a75' stroke-width='1.6' fill='none'/%3E%3Cpath d='M0 170 Q50 111.4 125 52.9' stroke='%238c9a75' stroke-width='1.6' fill='none'/%3E%3Cpath d='M0 170 Q57.8 139.1 144.5 108.2' stroke='%238c9a75' stroke-width='1.6' fill='none'/%3E%3Cellipse cx='20' cy='150' rx='10' ry='4' transform='rotate(-40 20 150)' fill='%238c9a75'/%3E%3Cellipse cx='34' cy='138' rx='10' ry='4' transform='rotate(-40 34 138)' fill='%238c9a75'/%3E%3Cellipse cx='48' cy='126' rx='10' ry='4' transform='rotate(-40 48 126)' fill='%238c9a75'/%3E%3Cellipse cx='62' cy='114' rx='10' ry='4' transform='rotate(-40 62 114)' fill='%238c9a75'/%3E%3Ccircle cx='99.9' cy='75.2' r='2.8' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='91.9' cy='68.4' r='2.8' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='92.9' cy='83' r='2.2' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='85' cy='66.2' r='3.3' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='94.4' cy='65' r='3.6' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='100.9' cy='79.7' r='3' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='81.5' cy='64.3' r='2.8' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='40.4' cy='27.7' r='2.7' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='45.1' cy='47.2' r='2.8' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='49.9' cy='39' r='3.1' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='45.5' cy='33.7' r='3.6' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='58.4' cy='47.2' r='3.1' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='42.1' cy='32.5' r='2.5' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='36.2' cy='45.4' r='2.6' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='144.1' cy='67' r='2' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='126.2' cy='68.5' r='2.8' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='144.7' cy='56.2' r='2.1' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='136.2' cy='65.3' r='2.4' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='123.2' cy='54.6' r='3.5' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='139.3' cy='49.5' r='2.4' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='123.5' cy='48.1' r='3.3' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='58.3' cy='68.5' r='3.2' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='50.7' cy='79.4' r='2.2' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='57.6' cy='69' r='2.4' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='70.8' cy='83.2' r='2.5' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='68.8' cy='69' r='2.6' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='68' cy='79.3' r='2.2' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='71.3' cy='69' r='2.4' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='120.1' cy='42.7' r='2.1' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='127' cy='46.7' r='3' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='121.9' cy='51.8' r='3.5' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='124.6' cy='54.7' r='3.4' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='117.4' cy='44.6' r='3.5' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='132.6' cy='46.9' r='2.3' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='130.7' cy='63.5' r='2.3' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='147' cy='106.3' r='2.2' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='133.4' cy='119.3' r='2.4' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='149.4' cy='102.4' r='3.3' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='146.8' cy='103.3' r='2.3' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='149.8' cy='97.9' r='2.4' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='145.9' cy='116.7' r='3' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3Ccircle cx='139.2' cy='118.2' r='2.3' fill='%23fffdf7' stroke='%23d8ccb5' stroke-width='.8'/%3E%3C/svg%3E");
+    --corner-display: block;
+    --photo-w: 11rem;
+    --photo-h: 12.5rem;
+    --photo-radius: 2px;
+    --photo-padding: 10px 10px 34px;
+    --photo-bg: #fff;
+    --photo-shadow: 0 10px 25px rgba(74, 56, 38, 0.25);
+    --photo-transform: rotate(-3deg);
+    --name-size: 2.4rem;
+    --name-color: var(--wood);
+    --welcome-name: var(--paper);
+    --button-radius: 4px;
+    --button-border: 1px dashed rgba(250, 244, 232, 0.6);
+    --welcome-button-bg: var(--paper);
+    --welcome-button-color: var(--wood);
+    --welcome-button-border: none;
+    --count-radius: 4px;
+    --count-bg: var(--paper);
+    --count-border: 1px dashed var(--twine);
+    --count-color: var(--wood);
+    --band-bg: var(--sage);
+    --band-image: var(--kraft-noise);
+    --band-color: var(--paper);
+    --band-title: var(--paper);
+    --band-accent: #f3e6c8;
+    --card-bg: var(--paper);
+    --card-border: 1px dashed var(--twine);
+    --card-radius: 4px;
+    --card-shadow: 0 6px 16px rgba(74, 56, 38, 0.08);
+    --image-radius: 2px;
+    --input-radius: 4px;
+    --footer-bg: #5b3f28;
+    --footer-image: var(--planks);
+    --footer-title: #e9cfa5;
+    --nav-bg: var(--paper);
+}
+
+/* tape on the polaroids */
+[data-theme="rustic"] .welcome figure,
+[data-theme="rustic"] .home figure,
+[data-theme="rustic"] .bride .bride_couple li figure {
+    position: relative;
+}
+
+[data-theme="rustic"] .welcome figure::before,
+[data-theme="rustic"] .home figure::before,
+[data-theme="rustic"] .bride .bride_couple li figure::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    z-index: 2;
+    width: 84px;
+    height: 26px;
+    transform: translateX(-50%) rotate(3deg);
+    background-color: rgba(250, 240, 215, 0.75);
+    border: 1px solid rgba(180, 138, 90, 0.35);
+}
+
+[data-theme="rustic"] .bride .bride_couple li:nth-child(2) figure img {
+    transform: rotate(3deg);
+}

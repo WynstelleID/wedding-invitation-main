@@ -1,0 +1,436 @@
+/*
+ * Variable-driven styles for themes. A theme imports flat-layout.css and this file, sets the variables below on
+ * [data-theme="<name>"] and adds only its unique rules. Every variable has a fallback.
+ *
+ * Titles      --title-font --title-size --title-weight --title-color --title-transform --title-spacing
+ *             --divider --divider-size (image under titles), --title-ornament --title-ornament-display (above)
+ * Labels      --label-font --label-size --label-color --welcome-label (small caps "The Wedding Of")
+ * Photos      --photo-w --photo-h --photo-radius --photo-border --photo-outline --photo-offset --photo-shadow
+ *             --photo-bg --photo-padding --photo-transform
+ * Names       --name-font --name-size --name-weight --name-color --name-transform --name-spacing --welcome-name
+ * Buttons     --button-bg --button-color --button-border --button-radius --button-font --button-size
+ *             --button-transform --button-spacing --button-shadow
+ *             --welcome-button-bg --welcome-button-color --welcome-button-border
+ * Sections    --page-image --welcome-image --home-bg --home-image --time-bg --wishas-bg
+ *             --band-bg --band-image --band-color --band-title --band-accent (verse band)
+ * Cards       --card-bg --card-border --card-radius --card-shadow --image-radius --card-corner --card-corner-display
+ * Countdown   --count-size --count-bg --count-color --count-border --count-radius --count-font --count-shadow
+ * Ornaments   --welcome-ornament(-w/-h/-display) above the welcome title, --corner-ornament(-size/-display) in
+ *             welcome/home corners, --edge(-h/-display) strip around the verse band and footer
+ * Form/footer --input-border --input-radius --input-bg --footer-bg --footer-image --footer-color --footer-title
+ *             --nav-bg --nav-color --nav-border
+ */
+
+[data-theme] body {
+    background-image: var(--page-image, none);
+}
+
+/* titles */
+[data-theme] .bride h3,
+[data-theme] .hadist h2,
+[data-theme] .time h2,
+[data-theme] .galeri .container h2,
+[data-theme] .galeri div:nth-of-type(2) h2,
+[data-theme] .wishas div:nth-of-type(1) h2,
+[data-theme] .wishas div:nth-of-type(2) h2,
+[data-theme] .time div:nth-of-type(1) div h3 {
+    font-family: var(--title-font, var(--font-script));
+    font-size: var(--title-size, 2.6rem);
+    font-weight: var(--title-weight, 400);
+    line-height: 1.2;
+    letter-spacing: var(--title-spacing, normal);
+    text-transform: var(--title-transform, none);
+    color: var(--title-color, var(--accent));
+}
+
+[data-theme] .time div:nth-of-type(1) div h3 {
+    font-size: calc(var(--title-size, 2.6rem) * 0.8);
+    margin-bottom: 0.4rem;
+}
+
+[data-theme] .bride h3::after,
+[data-theme] .hadist h2::after,
+[data-theme] .time h2::after,
+[data-theme] .galeri .container h2::after,
+[data-theme] .wishas div:nth-of-type(1) h2::after,
+[data-theme] .wishas div:nth-of-type(2) h2::after {
+    content: '';
+    display: block;
+    width: 160px;
+    height: 24px;
+    margin: 0.8rem auto 0;
+    background-image: var(--divider, none);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: var(--divider-size, contain);
+}
+
+[data-theme] .time h2::before,
+[data-theme] .galeri .container h2::before,
+[data-theme] .wishas div:nth-of-type(1) h2::before,
+[data-theme] .wishas div:nth-of-type(2) h2::before,
+[data-theme] .extra > h2::before {
+    content: '';
+    display: var(--title-ornament-display, none);
+    width: 64px;
+    height: 40px;
+    margin: 0 auto 0.4rem;
+    background: var(--title-ornament, none) center / contain no-repeat;
+}
+
+[data-theme] .bride h2 {
+    color: var(--title-color, var(--accent));
+}
+
+/* labels */
+[data-theme] .welcome h2,
+[data-theme] .home h2,
+[data-theme] .home h3 {
+    font-family: var(--label-font, var(--font-body));
+    font-size: var(--label-size, 0.8rem);
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--label-color, var(--muted));
+}
+
+[data-theme] .welcome h2 {
+    color: var(--welcome-label, var(--label-color, var(--muted)));
+}
+
+[data-theme] .home h3 {
+    letter-spacing: 0.08em;
+    font-size: calc(var(--label-size, 0.8rem) * 1.15);
+    color: var(--primary-font-color);
+}
+
+[data-theme] .welcome h2::before {
+    content: '';
+    display: var(--welcome-ornament-display, none);
+    width: var(--welcome-ornament-w, 120px);
+    height: var(--welcome-ornament-h, 70px);
+    margin: 0 auto 1rem;
+    background: var(--welcome-ornament, none) center / contain no-repeat;
+}
+
+/* photos */
+[data-theme] .welcome figure img,
+[data-theme] .home figure img,
+[data-theme] .bride .bride_couple li figure img {
+    width: var(--photo-w, 12rem);
+    height: var(--photo-h, 12rem);
+    padding: var(--photo-padding, 0);
+    border: var(--photo-border, none);
+    border-radius: var(--photo-radius, 50%);
+    outline: var(--photo-outline, none);
+    outline-offset: var(--photo-offset, 5px);
+    box-shadow: var(--photo-shadow, none);
+    background-color: var(--photo-bg, var(--bg-color));
+    transform: var(--photo-transform, none);
+}
+
+[data-theme] .welcome figure,
+[data-theme] .home figure {
+    margin: 1.6rem 0 0.4rem;
+}
+
+/* names */
+[data-theme] .welcome figure figcaption,
+[data-theme] .home figure figcaption,
+[data-theme] .bride .bride_couple li figure figcaption {
+    font-family: var(--name-font, var(--font-script));
+    font-size: var(--name-size, 2.8rem);
+    font-weight: var(--name-weight, 400);
+    line-height: 1.15;
+    letter-spacing: var(--name-spacing, normal);
+    text-transform: var(--name-transform, none);
+    color: var(--name-color, var(--title-color, var(--accent)));
+    margin-top: 1.2rem;
+}
+
+[data-theme] .welcome figure figcaption,
+[data-theme] .welcome p span {
+    color: var(--welcome-name, var(--welcome-color));
+}
+
+[data-theme] .welcome p span {
+    font-family: var(--name-font, var(--font-script));
+    font-size: calc(var(--name-size, 2.8rem) * 0.7);
+    margin: 0.4rem 0 1.2rem;
+}
+
+[data-theme] .bride .bride_couple span {
+    font-family: var(--name-font, var(--font-script));
+    color: var(--muted);
+}
+
+/* buttons */
+[data-theme] .home a,
+[data-theme] .time a,
+[data-theme] .wishas div:nth-of-type(2) > form button,
+[data-theme] .extra-button,
+[data-theme] .gift-address button {
+    background: var(--button-bg, var(--accent));
+    color: var(--button-color, var(--on-accent));
+    border: var(--button-border, none);
+    border-radius: var(--button-radius, 999px);
+    box-shadow: var(--button-shadow, none);
+    font-family: var(--button-font, inherit);
+    font-size: var(--button-size, 0.85rem);
+    letter-spacing: var(--button-spacing, 0.04em);
+    text-transform: var(--button-transform, none);
+    padding: 0.65rem 1.5rem;
+}
+
+[data-theme] .welcome button {
+    background: var(--welcome-button-bg, transparent);
+    color: var(--welcome-button-color, var(--welcome-color));
+    border: var(--welcome-button-border, 1px solid currentColor);
+    border-radius: var(--button-radius, 999px);
+    box-shadow: var(--button-shadow, none);
+    font-family: var(--button-font, inherit);
+    font-size: var(--button-size, 0.85rem);
+    letter-spacing: var(--button-spacing, 0.04em);
+    text-transform: var(--button-transform, none);
+    padding: 0.65rem 1.5rem;
+}
+
+[data-theme] .welcome button:hover {
+    background: var(--welcome-button-bg, transparent);
+    color: var(--welcome-button-color, var(--welcome-color));
+    opacity: 0.85;
+}
+
+[data-theme] .galeri .container button:nth-of-type(3),
+[data-theme] .wishas div:nth-of-type(1) > div figure button {
+    background-color: transparent;
+    color: var(--accent);
+    border: 1px solid var(--muted);
+    border-radius: var(--button-radius, 999px);
+    font-family: var(--button-font, inherit);
+    letter-spacing: var(--button-spacing, 0.04em);
+    text-transform: var(--button-transform, none);
+}
+
+/* welcome & home */
+[data-theme] .welcome {
+    background-image: var(--welcome-image, none);
+}
+
+[data-theme] .home {
+    background-color: var(--home-bg, var(--surface));
+    background-image: var(--home-image, none);
+}
+
+[data-theme] .home .home-time {
+    gap: 0.9rem;
+    margin-top: 1.4rem;
+}
+
+[data-theme] .home .home-time div {
+    width: var(--count-size, 3.4rem);
+    height: var(--count-size, 3.4rem);
+    border: var(--count-border, 1px solid var(--muted));
+    border-radius: var(--count-radius, 50%);
+    background: var(--count-bg, var(--surface));
+    box-shadow: var(--count-shadow, none);
+}
+
+[data-theme] .home .home-time div p {
+    font-family: var(--count-font, inherit);
+    color: var(--count-color, var(--accent));
+}
+
+[data-theme] .home a {
+    margin: 1.8rem auto 1rem;
+}
+
+[data-theme] .welcome::before,
+[data-theme] .welcome::after,
+[data-theme] .home::before,
+[data-theme] .home::after {
+    content: '';
+    position: absolute;
+    display: var(--corner-display, none);
+    width: var(--corner-size, 9rem);
+    height: var(--corner-size, 9rem);
+    background: var(--corner-ornament, none) top left / contain no-repeat;
+    pointer-events: none;
+}
+
+[data-theme] .welcome::before,
+[data-theme] .home::before {
+    top: 0;
+    left: 0;
+}
+
+[data-theme] .welcome::after,
+[data-theme] .home::after {
+    right: 0;
+    bottom: 0;
+    transform: rotate(180deg);
+}
+
+/* verse band */
+[data-theme] .hadist {
+    background-color: var(--band-bg, var(--accent));
+    background-image: var(--band-image, none);
+    color: var(--band-color, var(--on-accent));
+}
+
+[data-theme] .hadist h2 {
+    color: var(--band-title, var(--band-color, var(--on-accent)));
+}
+
+[data-theme] .hadist p {
+    max-width: 40rem;
+    margin: 0 auto;
+}
+
+[data-theme] .hadist p span {
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--band-accent, var(--muted));
+}
+
+[data-theme] .hadist::before,
+[data-theme] .hadist::after,
+[data-theme] footer::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    display: var(--edge-display, none);
+    height: var(--edge-h, 18px);
+    background: var(--edge, none) repeat-x center / auto var(--edge-h, 18px);
+    pointer-events: none;
+}
+
+[data-theme] .hadist::before,
+[data-theme] footer::before {
+    top: 0;
+    transform: scaleY(-1);
+}
+
+[data-theme] .hadist::after {
+    bottom: 0;
+}
+
+/* sections */
+[data-theme] .time {
+    background-color: var(--time-bg, var(--bg-color));
+}
+
+[data-theme] .wishas {
+    background-color: var(--wishas-bg, var(--bg-color));
+}
+
+/* cards */
+[data-theme] .time div:nth-of-type(1) div,
+[data-theme] .time div:nth-of-type(1) div:nth-of-type(2),
+[data-theme] .galeri .container,
+[data-theme] .wishas div:nth-of-type(1) > div figure,
+[data-theme] .wishas > div:nth-of-type(2),
+[data-theme] .wishas > div:nth-of-type(3) {
+    background: var(--card-bg, var(--surface));
+    border: var(--card-border, 1px solid color-mix(in srgb, var(--muted) 45%, transparent));
+    border-radius: var(--card-radius, 12px);
+    box-shadow: var(--card-shadow, none);
+}
+
+[data-theme] .time div:nth-of-type(1) div::before,
+[data-theme] .time div:nth-of-type(1) div::after {
+    content: '';
+    position: absolute;
+    display: var(--card-corner-display, none);
+    width: 44px;
+    height: 44px;
+    background: var(--card-corner, none) center / contain no-repeat;
+}
+
+[data-theme] .time div:nth-of-type(1) div::before {
+    top: 6px;
+    left: 6px;
+}
+
+[data-theme] .time div:nth-of-type(1) div::after {
+    right: 6px;
+    bottom: 6px;
+    transform: rotate(180deg);
+}
+
+[data-theme] .galeri .container figure img,
+[data-theme] .galeri div:nth-of-type(2) > div img {
+    border-radius: var(--image-radius, 8px);
+}
+
+[data-theme] .galeri div:nth-of-type(2) {
+    background-color: var(--surface);
+    background-image: var(--page-image, none);
+}
+
+[data-theme] .galeri div:nth-of-type(2) > div {
+    background: var(--card-bg, var(--surface));
+    border: var(--card-border, 1px solid color-mix(in srgb, var(--muted) 45%, transparent));
+    box-shadow: none;
+}
+
+/* form */
+[data-theme] .wishas div:nth-of-type(2) > form input,
+[data-theme] .wishas div:nth-of-type(2) > form select,
+[data-theme] .wishas div:nth-of-type(2) > form textarea {
+    border: 1px solid var(--input-border, var(--muted));
+    border-radius: var(--input-radius, 8px);
+    background-color: var(--input-bg, var(--surface));
+}
+
+[data-theme] .wishas hr {
+    border: none;
+    border-top: 1px solid color-mix(in srgb, var(--muted) 55%, transparent);
+}
+
+[data-theme] .wishas div:nth-of-type(3) .button-grup {
+    border-color: var(--muted);
+    border-radius: var(--input-radius, 8px);
+    overflow: hidden;
+}
+
+/* footer, navbar, audio */
+[data-theme] footer {
+    background-color: var(--footer-bg, var(--welcome-bg));
+    background-image: var(--footer-image, none);
+    color: var(--footer-color, var(--welcome-color));
+}
+
+[data-theme] footer h2 {
+    color: var(--footer-title, var(--footer-color, var(--welcome-color)));
+}
+
+[data-theme] footer > div {
+    border-top-color: var(--muted);
+}
+
+[data-theme] footer > div a {
+    color: var(--footer-color, var(--welcome-color));
+}
+
+[data-theme] header nav {
+    background-color: var(--nav-bg, var(--surface));
+    border-top: var(--nav-border, 1px solid var(--muted));
+}
+
+[data-theme] header nav a {
+    color: var(--nav-color, var(--accent));
+}
+
+[data-theme] header nav a:hover {
+    background-color: var(--accent);
+    color: var(--on-accent);
+}
+
+[data-theme] .audio button {
+    background-color: var(--accent);
+    color: var(--on-accent);
+    border: 1px solid var(--muted);
+}

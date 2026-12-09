@@ -1,0 +1,82 @@
+/* Mediterranean "La Dolce Vita": azure tiles, lemons, white arches. */
+@import url('../_shared/flat-layout.css');
+@import url('../_shared/theme-kit.css');
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Jost:wght@300;400;500&display=swap');
+
+[data-theme="mediterranean"] {
+    --azure: #1f5aa6;
+    --lemon: #f2c53d;
+    --white: #fffdf8;
+    --terracotta: #c8643b;
+
+    --primary-font-color: #23324a;
+    --bg-color: #f4f7fb;
+    --surface: var(--white);
+    --accent: var(--azure);
+    --on-accent: #fff;
+    --muted: #8aa4c8;
+    --welcome-bg: var(--azure);
+    --welcome-color: #fff;
+    --font-body: 'Jost', sans-serif;
+    --font-script: 'DM Serif Display', serif;
+
+    --title-size: 2.4rem;
+    --title-color: var(--azure);
+    --label-color: var(--terracotta);
+    --welcome-label: var(--lemon);
+    --divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='28' viewBox='0 0 160 28'%3E%3Cpath d='M6 14 H54 M106 14 H154' stroke='%231f5aa6' stroke-width='1.4'/%3E%3Cellipse cx='64' cy='12' rx='14' ry='5.6' transform='rotate(-20 64 12)' fill='%236c8b3c'/%3E%3Cpath d='M52.2 16.3 L75.8 7.7' stroke='%234f6a2a' stroke-width='1'/%3E%3Cellipse cx='96' cy='12' rx='14' ry='5.6' transform='rotate(20 96 12)' fill='%236c8b3c'/%3E%3Cpath d='M84.2 7.7 L107.8 16.3' stroke='%234f6a2a' stroke-width='1'/%3E%3Cg transform='rotate(0 80 15)'%3E%3Cellipse cx='80' cy='15' rx='11' ry='7.9' fill='%23f2c53d' stroke='%23d9a521' stroke-width='1.4'/%3E%3Ccircle cx='91' cy='15' r='1.8' fill='%23d9a521'/%3E%3Cellipse cx='76.2' cy='11.7' rx='3.3' ry='1.5' fill='%23fff' opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
+    --divider-size: 160px 28px;
+    --welcome-ornament: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='70' viewBox='0 0 120 70'%3E%3Cpath d='M10 70 V40 C10 15 35 4 60 4 C85 4 110 15 110 40 V70' fill='none' stroke='%231f5aa6' stroke-width='3'/%3E%3Cpath d='M22 70 V42 C22 24 40 14 60 14 C80 14 98 24 98 42 V70' fill='none' stroke='%231f5aa6' stroke-width='1.4'/%3E%3Cg transform='rotate(-20 60 44)'%3E%3Cellipse cx='60' cy='44' rx='12' ry='8.6' fill='%23f2c53d' stroke='%23d9a521' stroke-width='1.4'/%3E%3Ccircle cx='72' cy='44' r='1.9' fill='%23d9a521'/%3E%3Cellipse cx='55.8' cy='40.4' rx='3.6' ry='1.7' fill='%23fff' opacity='.5'/%3E%3C/g%3E%3Cellipse cx='44' cy='50' rx='12' ry='4.8' transform='rotate(-40 44 50)' fill='%236c8b3c'/%3E%3Cpath d='M35.7 56.9 L52.3 43.1' stroke='%234f6a2a' stroke-width='1'/%3E%3Cellipse cx='76' cy='50' rx='12' ry='4.8' transform='rotate(40 76 50)' fill='%236c8b3c'/%3E%3Cpath d='M67.7 43.1 L84.3 56.9' stroke='%234f6a2a' stroke-width='1'/%3E%3C/svg%3E");
+    --welcome-ornament-display: block;
+    --corner-ornament: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170'%3E%3Cpath d='M0 20 C50 30 90 60 120 110' stroke='%235b4a2e' stroke-width='3' fill='none'/%3E%3Cellipse cx='40' cy='22' rx='20' ry='8' transform='rotate(20 40 22)' fill='%236c8b3c'/%3E%3Cpath d='M23.1 15.8 L56.9 28.2' stroke='%234f6a2a' stroke-width='1'/%3E%3Cellipse cx='70' cy='50' rx='20' ry='8' transform='rotate(60 70 50)' fill='%236c8b3c'/%3E%3Cpath d='M61 34.4 L79 65.6' stroke='%234f6a2a' stroke-width='1'/%3E%3Cellipse cx='100' cy='70' rx='20' ry='8' transform='rotate(20 100 70)' fill='%236c8b3c'/%3E%3Cpath d='M83.1 63.8 L116.9 76.2' stroke='%234f6a2a' stroke-width='1'/%3E%3Cellipse cx='20' cy='40' rx='18' ry='7.2' transform='rotate(80 20 40)' fill='%236c8b3c'/%3E%3Cpath d='M17.2 24 L22.8 56' stroke='%234f6a2a' stroke-width='1'/%3E%3Cellipse cx='112' cy='102' rx='16' ry='6.4' transform='rotate(70 112 102)' fill='%236c8b3c'/%3E%3Cpath d='M107.1 88.5 L116.9 115.5' stroke='%234f6a2a' stroke-width='1'/%3E%3Cg transform='rotate(30 62 74)'%3E%3Cellipse cx='62' cy='74' rx='20' ry='14.4' fill='%23f2c53d' stroke='%23d9a521' stroke-width='1.4'/%3E%3Ccircle cx='82' cy='74' r='3.2' fill='%23d9a521'/%3E%3Cellipse cx='55' cy='68' rx='6' ry='2.8' fill='%23fff' opacity='.5'/%3E%3C/g%3E%3Cg transform='rotate(70 110 132)'%3E%3Cellipse cx='110' cy='132' rx='18' ry='13' fill='%23f2c53d' stroke='%23d9a521' stroke-width='1.4'/%3E%3Ccircle cx='128' cy='132' r='2.9' fill='%23d9a521'/%3E%3Cellipse cx='103.7' cy='126.6' rx='5.4' ry='2.5' fill='%23fff' opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
+    --corner-display: block;
+    --photo-w: 11rem;
+    --photo-h: 14rem;
+    --photo-radius: 999px 999px 0 0;
+    --photo-border: 4px solid #fff;
+    --photo-outline: 2px solid var(--azure);
+    --photo-offset: 4px;
+    --name-size: 2.4rem;
+    --name-color: var(--azure);
+    --welcome-name: #fff;
+    --button-radius: 6px;
+    --welcome-button-bg: var(--lemon);
+    --welcome-button-color: #23324a;
+    --welcome-button-border: none;
+    --count-radius: 4px;
+    --count-border: 2px solid var(--azure);
+    --band-bg: #fff;
+    --band-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' fill='%23fbfdff'/%3E%3Cpath d='M30 6 C38 6 40 14 40 20 C46 20 54 22 54 30 C54 38 46 40 40 40 C40 46 38 54 30 54 C22 54 20 46 20 40 C14 40 6 38 6 30 C6 22 14 20 20 20 C20 14 22 6 30 6Z' fill='%23dbe6f5' stroke='%231f5aa6' stroke-width='2'/%3E%3Ccircle cx='30' cy='30' r='7' fill='%231f5aa6'/%3E%3Cg fill='none' stroke='%231f5aa6' stroke-width='2'%3E%3Ccircle cx='0' cy='0' r='10'/%3E%3Ccircle cx='60' cy='0' r='10'/%3E%3Ccircle cx='0' cy='60' r='10'/%3E%3Ccircle cx='60' cy='60' r='10'/%3E%3C/g%3E%3Crect width='60' height='60' fill='none' stroke='%231f5aa6' stroke-opacity='.25'/%3E%3C/svg%3E");
+    --band-color: #23324a;
+    --band-title: var(--azure);
+    --band-accent: var(--terracotta);
+    --edge: repeating-linear-gradient(90deg, var(--azure) 0 22px, #fff 22px 44px);
+    --edge-display: block;
+    --edge-h: 14px;
+    --card-radius: 10px;
+    --card-border: 1px solid #c8d6ea;
+    --footer-bg: var(--azure);
+    --footer-color: #fff;
+    --footer-title: var(--lemon);
+}
+
+[data-theme="mediterranean"] .hadist h2,
+[data-theme="mediterranean"] .hadist p {
+    background-color: var(--white);
+    border: 2px solid var(--azure);
+    border-radius: 8px;
+}
+
+[data-theme="mediterranean"] .hadist h2 {
+    display: inline-block;
+    padding: 0.4rem 1.4rem;
+}
+
+[data-theme="mediterranean"] .hadist h2::after {
+    display: none;
+}
+
+[data-theme="mediterranean"] .hadist p {
+    margin-top: 1rem;
+    padding: 1.6rem;
+}
