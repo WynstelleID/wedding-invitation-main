@@ -295,6 +295,10 @@ section {
     box-shadow: 0 10px 30px rgba(31, 27, 24, 0.06);
 }
 
+.theme-grid li[hidden] {
+    display: none;
+}
+
 .theme-card {
     display: flex;
     flex-direction: column;
