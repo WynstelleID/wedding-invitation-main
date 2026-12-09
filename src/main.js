@@ -10,6 +10,8 @@ import {data} from "./assets/data/data.js";
 import {getQueryParameter} from "./utils/helper.js";
 import {themeScripts} from "./themes/registry.js";
 import {loadInvitation} from "./services/invitationService.js";
+import {site} from "./assets/data/site.js";
+import {demo} from "./assets/data/demo.js";
 
 // Client slug from the dashboard: /raden-dhanika?to=Budi (or ?id=raden-dhanika when there is no rewrite, e.g. local).
 // Without a slug the page uses src/assets/data/data.js as before.
@@ -41,7 +43,9 @@ const showNotFound = () => {
 
 const start = async () => {
     const slug = getSlug();
-    if (slug) {
+    if (slug === site.demoSlug) {
+        Object.assign(data, demo);
+    } else if (slug) {
         const invitation = await loadInvitation(slug).catch(() => null);
         if (!invitation) return showNotFound();
         Object.assign(data, invitation);

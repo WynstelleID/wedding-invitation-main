@@ -128,8 +128,9 @@ Edit `src/assets/data/site.js`:
 - **brand**: name shown in the menu, title and footer.
 - **whatsapp**: order number with country code, without `+` or spaces, e.g. `6281234567890`. While it is empty, the
   order buttons are hidden.
-- **demoSlug** / **demoGuest**: the theme cards open `/<demoSlug>?to=<demoGuest>&theme=<theme>`. Create an invitation
-  with slug `demo` in the dashboard and add `Tamu Undangan` to its guest sheet, so visitors can try every theme.
+- **demoSlug** / **demoGuest**: the theme cards open `/<demoSlug>?to=<demoGuest>&theme=<theme>`. This demo uses the
+  sample couple in `src/assets/data/demo.js` (Arya & Nadia). It needs no Supabase record or Google Sheet: any guest
+  name is accepted and wishes stay in the visitor's browser.
 
 The theme screenshots are in `src/assets/images/themes/<theme>.jpg`. Replace them when you change a theme.
 
