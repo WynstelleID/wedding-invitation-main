@@ -4,6 +4,8 @@
 - **Responsive Design**: Optimized for various screen sizes.
 - **Guest List**: Only guests listed in the `guests` sheet of your Google Sheets file can open the invitation.
 - **Themes**: 11 designs (colors, fonts, ornaments and layout), picked with one line in `data.js`. See [Themes](#themes).
+- **Landing Page**: The home page (`/`) presents the service with all themes, live demos and a WhatsApp order button.
+  See [Landing Page](#landing-page).
 - **Dashboard**: Create and edit invitations for many clients at `/admin`, with photo and music upload. Each client
   gets a link like `/raden-dhanika?to=Budi`. See [Dashboard](#dashboard-multi-client).
 - **Religion Presets**: Greeting, verse, ceremony name and closing text for Islam, Kristen, Katolik, Hindu, Buddha or a
@@ -116,6 +118,29 @@ first event card; the second card always says "Resepsi".
 All presets live in `src/assets/data/greetings.js`. Please check the non-Islamic texts with the couple before
 sending the invitation.
 
+### Landing Page
+
+`/` shows the landing page (`index.html`). Invitations live in `invitation.html` and open at `/<slug>`. Old links
+like `/?to=Nama` still open the `data.js` invitation.
+
+Edit `src/assets/data/site.js`:
+
+- **brand**: name shown in the menu, title and footer.
+- **whatsapp**: order number with country code, without `+` or spaces, e.g. `6281234567890`. While it is empty, the
+  order buttons are hidden.
+- **demoSlug** / **demoGuest**: the theme cards open `/<demoSlug>?to=<demoGuest>&theme=<theme>`. Create an invitation
+  with slug `demo` in the dashboard and add `Tamu Undangan` to its guest sheet, so visitors can try every theme.
+
+The theme screenshots are in `src/assets/images/themes/<theme>.jpg`. Replace them when you change a theme.
+
+**Run locally** with URL rewrites (uses `serve.json`, same routes as Netlify):
+
+```bash
+npx serve .
+```
+
+Then open `http://localhost:3000` (landing), `http://localhost:3000/admin` and `http://localhost:3000/<slug>?to=Nama`.
+
 ### Dashboard (multi-client)
 
 The dashboard at `/admin` saves each client's invitation in [Supabase](https://supabase.com) (free tier). One deploy
@@ -150,7 +175,8 @@ then serves every client: `https://your-site.netlify.app/<slug>?to=Nama%20Tamu`.
 3. Send each guest their link: `https://your-site.netlify.app/<slug>?to=Nama%20Tamu`.
 
 > **Notes:**
-> - Without URL rewrites (e.g. opening the site locally), use `?id=<slug>` instead of `/<slug>`.
+> - On a server without URL rewrites (e.g. `python3 -m http.server`), use `/invitation.html?id=<slug>` instead of
+>   `/<slug>`.
 > - Deleting an invitation does not delete its uploaded files. Remove them in **Storage > invitations > &lt;slug&gt;**.
 > - Compress photos before uploading. The Supabase free tier includes 1 GB of storage.
 > - Greeting overrides (`greeting`) are not in the form yet. They are kept when you edit an invitation.

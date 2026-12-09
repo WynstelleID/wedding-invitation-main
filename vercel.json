@@ -40,6 +40,14 @@
     {
       "src": "admin/**",
       "use": "@vercel/static"
+    },
+    {
+      "src": "invitation.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "src/landing/**",
+      "use": "@vercel/static"
     }
   ],
   "routes": [
@@ -68,8 +76,12 @@
       "dest": "/admin/$1"
     },
     {
-      "src": "/(.*)",
+      "src": "/",
       "dest": "/index.html"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/invitation.html"
     }
   ]
 }

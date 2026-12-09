@@ -13,7 +13,11 @@ import {loadInvitation} from "./services/invitationService.js";
 
 // Client slug from the dashboard: /raden-dhanika?to=Budi (or ?id=raden-dhanika when there is no rewrite, e.g. local).
 // Without a slug the page uses src/assets/data/data.js as before.
-const getSlug = () => getQueryParameter('id') || location.pathname.split('/').filter(Boolean)[0]?.replace(/\.html$/, '');
+const PAGE_NAMES = ['index', 'invitation'];
+const getSlug = () => {
+    const slug = getQueryParameter('id') || location.pathname.split('/').filter(Boolean)[0]?.replace(/\.html$/, '');
+    return PAGE_NAMES.includes(slug) ? undefined : slug;
+};
 
 // The page stays hidden (see global.css) until the theme stylesheet has loaded.
 const applyTheme = (theme) => new Promise((resolve) => {
@@ -37,7 +41,7 @@ const showNotFound = () => {
 
 const start = async () => {
     const slug = getSlug();
-    if (slug && slug !== 'index') {
+    if (slug) {
         const invitation = await loadInvitation(slug).catch(() => null);
         if (!invitation) return showNotFound();
         Object.assign(data, invitation);
