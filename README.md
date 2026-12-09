@@ -4,6 +4,8 @@
 - **Responsive Design**: Optimized for various screen sizes.
 - **Guest List**: Only guests listed in the `guests` sheet of your Google Sheets file can open the invitation.
 - **Themes**: 11 designs (colors, fonts, ornaments and layout), picked with one line in `data.js`. See [Themes](#themes).
+- **Dashboard**: Create and edit invitations for many clients at `/admin`, with photo and music upload. Each client
+  gets a link like `/raden-dhanika?to=Budi`. See [Dashboard](#dashboard-multi-client).
 - **Religion Presets**: Greeting, verse, ceremony name and closing text for Islam, Kristen, Katolik, Hindu, Buddha or a
   general version. See [Religion & Greeting](#religion--greeting).
 
@@ -113,6 +115,45 @@ first event card; the second card always says "Resepsi".
 
 All presets live in `src/assets/data/greetings.js`. Please check the non-Islamic texts with the couple before
 sending the invitation.
+
+### Dashboard (multi-client)
+
+The dashboard at `/admin` saves each client's invitation in [Supabase](https://supabase.com) (free tier). One deploy
+then serves every client: `https://your-site.netlify.app/<slug>?to=Nama%20Tamu`. Links without a slug keep using
+`data.js`.
+
+**One-time setup:**
+
+1. Create a Supabase project.
+2. Open **SQL Editor**, paste the content of `supabase/schema.sql` and run it. It creates the `invitations` table, the
+   admin check, the public `get_invitation` function and the `invitations` storage bucket for photos and music.
+3. Go to **Authentication > Sign In / Providers** and turn off **Allow new users to sign up**.
+4. Go to **Authentication > Users > Add user**, create your admin account and tick **Auto Confirm User**.
+5. Make that account the admin. Run this in the SQL Editor with your email:
+
+   ```sql
+   insert into public.admins (user_id) select id from auth.users where email = 'you@example.com';
+   ```
+
+6. Go to **Project Settings > API**. Copy the **Project URL** and the **anon / publishable key** into
+   `src/assets/data/supabase.js`. This key is safe to commit: the rules in `schema.sql` only let guests read one
+   invitation by slug, and only admins can write.
+7. Deploy, then open `/admin` and log in.
+
+**For each client:**
+
+1. Create a Google Sheet and Apps Script for the client, as in
+   [Setting Up Google Sheets API](#setting-up-google-sheets-api). Each client needs their own sheet, otherwise guest
+   lists and wishes are mixed.
+2. In the dashboard, click **+ Undangan baru**. Fill in the slug, theme, religion, Apps Script URL, couple, dates,
+   location, photos, gallery, bank accounts and music, then click **Simpan**.
+3. Send each guest their link: `https://your-site.netlify.app/<slug>?to=Nama%20Tamu`.
+
+> **Notes:**
+> - Without URL rewrites (e.g. opening the site locally), use `?id=<slug>` instead of `/<slug>`.
+> - Deleting an invitation does not delete its uploaded files. Remove them in **Storage > invitations > &lt;slug&gt;**.
+> - Compress photos before uploading. The Supabase free tier includes 1 GB of storage.
+> - Greeting overrides (`greeting`) are not in the form yet. They are kept when you edit an invitation.
 
 ### Setting Up Google Sheets API
 
