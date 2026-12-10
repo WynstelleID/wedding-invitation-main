@@ -1,0 +1,44 @@
+.checkin-page {
+    max-width: 28rem;
+    margin: 0 auto;
+    display: grid;
+    gap: 1rem;
+    text-align: center;
+}
+
+.checkin-page header {
+    margin: 1rem 0;
+}
+
+.eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #6b7280;
+}
+
+#pin-form, #manual-form {
+    display: grid;
+    gap: 0.8rem;
+    text-align: left;
+}
+
+.result {
+    padding: 2rem 1.4rem;
+}
+
+.result i {
+    font-size: 4rem;
+}
+
+.result h2 {
+    font-size: 1.8rem;
+    margin: 0.4rem 0;
+}
+
+.result.ok i { color: #059669; }
+.result.ok { border-color: #a7f3d0; background-color: #ecfdf5; }
+.result.already i { color: #d97706; }
+.result.already { border-color: #fde68a; background-color: #fffbeb; }
+.result.fail i { color: #dc2626; }
+.result.fail { border-color: #fecaca; background-color: #fef2f2; }

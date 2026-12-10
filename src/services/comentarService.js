@@ -2,6 +2,7 @@ import {data} from "../assets/data/data.js";
 
 export const comentarService = {
     getComentar: async function () {
+        if (data.demo) return {comentar: [...data.wishes]};
         try {
             const response = await fetch(data.api);
             return await response.json();
@@ -11,6 +12,7 @@ export const comentarService = {
     },
 
     addComentar: async function ({id, name, status, message, date, color}) {
+        if (data.demo) return data.wishes.push({id, name, status, message, date, color});
         const comentar = {
             id: id,
             name: name,

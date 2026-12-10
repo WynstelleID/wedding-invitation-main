@@ -23,7 +23,7 @@ export const welcome = () => {
     const generateParameterContent = async () => {
         const name = document.querySelector('#name');
         const params = getQueryParameter('to');
-        const guest = params && await findGuest(params).catch(() => null);
+        const guest = data.demo ? params || 'Tamu Undangan' : params && await findGuest(params).catch(() => null);
 
         if (!guest) {
             weddingToElement.innerHTML = `Mohon maaf, undangan tidak ditemukan<br><span>Silakan hubungi mempelai</span>`;

@@ -1,0 +1,149 @@
+/* Retro Arcade: neon pixels, scanlines, synthwave grid, "press start". */
+@import url('../_shared/flat-layout.css');
+@import url('../_shared/theme-kit.css');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+[data-theme="arcade"] {
+    --night: #0d0b1e;
+    --panel: #17143a;
+    --pink: #ff3ea5;
+    --cyan: #3ef2ff;
+    --yellow: #ffe14d;
+    --purple: #7b2ff7;
+    --pixel: 'Press Start 2P', monospace;
+
+    --primary-font-color: #e8e6ff;
+    --bg-color: #120f2b;
+    --surface: var(--night);
+    --accent: var(--pink);
+    --on-accent: var(--night);
+    --muted: var(--cyan);
+    --welcome-bg: var(--night);
+    --welcome-color: #e8e6ff;
+    --font-body: 'VT323', monospace;
+    --font-script: var(--pixel);
+
+    --scanlines: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 4px);
+    --title-size: 1.3rem;
+    --title-color: var(--yellow);
+    --title-spacing: 0.04em;
+    --label-font: var(--pixel);
+    --label-size: 0.55rem;
+    --label-color: var(--cyan);
+    --divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='164' height='24' viewBox='0 0 164 24'%3E%3Crect x='4' y='10' width='4' height='4' fill='%233ef2ff'/%3E%3Crect x='12' y='10' width='4' height='4' fill='%233ef2ff'/%3E%3Crect x='20' y='10' width='4' height='4' fill='%233ef2ff'/%3E%3Crect x='28' y='10' width='4' height='4' fill='%233ef2ff'/%3E%3Crect x='36' y='10' width='4' height='4' fill='%233ef2ff'/%3E%3Crect x='44' y='10' width='4' height='4' fill='%233ef2ff'/%3E%3Crect x='52' y='10' width='4' height='4' fill='%233ef2ff'/%3E%3Crect x='108' y='10' width='4' height='4' fill='%233ef2ff'/%3E%3Crect x='116' y='10' width='4' height='4' fill='%233ef2ff'/%3E%3Crect x='124' y='10' width='4' height='4' fill='%233ef2ff'/%3E%3Crect x='132' y='10' width='4' height='4' fill='%233ef2ff'/%3E%3Crect x='140' y='10' width='4' height='4' fill='%233ef2ff'/%3E%3Crect x='148' y='10' width='4' height='4' fill='%233ef2ff'/%3E%3Crect x='156' y='10' width='4' height='4' fill='%233ef2ff'/%3E%3Crect x='72' y='0' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='76' y='0' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='84' y='0' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='88' y='0' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='68' y='4' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='72' y='4' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='76' y='4' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='80' y='4' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='84' y='4' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='88' y='4' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='92' y='4' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='68' y='8' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='72' y='8' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='76' y='8' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='80' y='8' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='84' y='8' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='88' y='8' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='92' y='8' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='72' y='12' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='76' y='12' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='80' y='12' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='84' y='12' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='88' y='12' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='76' y='16' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='80' y='16' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='84' y='16' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='80' y='20' width='4' height='4' fill='%23ff3ea5'/%3E%3C/svg%3E");
+    --divider-size: 164px 24px;
+    --page-image: var(--scanlines);
+    --welcome-image: var(--scanlines);
+    --home-image: var(--scanlines);
+    --photo-w: 12rem;
+    --photo-h: 12rem;
+    --photo-radius: 0;
+    --photo-border: 4px solid var(--cyan);
+    --photo-shadow: 8px 8px 0 var(--pink);
+    --name-size: 1.3rem;
+    --name-color: var(--pink);
+    --welcome-name: var(--yellow);
+    --button-bg: var(--yellow);
+    --button-color: var(--night);
+    --button-radius: 0;
+    --button-font: var(--pixel);
+    --button-size: 0.6rem;
+    --button-shadow: 4px 4px 0 var(--pink);
+    --welcome-button-bg: var(--pink);
+    --welcome-button-color: var(--night);
+    --welcome-button-border: none;
+    --count-size: 3.8rem;
+    --count-radius: 0;
+    --count-bg: var(--panel);
+    --count-border: 2px solid var(--cyan);
+    --count-color: var(--yellow);
+    --count-font: var(--pixel);
+    --band-bg: var(--panel);
+    --band-image: var(--scanlines);
+    --band-color: #e8e6ff;
+    --band-title: var(--cyan);
+    --band-accent: var(--yellow);
+    --card-bg: var(--panel);
+    --card-border: 2px solid var(--purple);
+    --card-radius: 0;
+    --card-shadow: 4px 4px 0 rgba(62, 242, 255, 0.35);
+    --image-radius: 0;
+    --input-border: var(--purple);
+    --input-radius: 0;
+    --input-bg: var(--night);
+    --footer-bg: var(--night);
+    --footer-title: var(--pink);
+    --nav-bg: var(--night);
+    --nav-border: 2px solid var(--purple);
+    --nav-color: var(--cyan);
+}
+
+[data-theme="arcade"] body {
+    font-size: 1.3rem;
+}
+
+[data-theme="arcade"] .welcome figure figcaption,
+[data-theme="arcade"] .home figure figcaption,
+[data-theme="arcade"] .bride .bride_couple li figure figcaption {
+    line-height: 1.6;
+}
+
+[data-theme="arcade"] .home .home-time div p {
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+[data-theme="arcade"] .home .home-time div p span {
+    font-family: 'VT323', monospace;
+    font-size: 0.9rem;
+}
+
+/* synthwave grid on the welcome floor */
+[data-theme="arcade"] .welcome::after {
+    display: block;
+    top: auto;
+    left: -20%;
+    right: -20%;
+    bottom: 0;
+    width: auto;
+    height: 32vh;
+    background:
+        linear-gradient(rgba(13, 11, 30, 1), transparent 40%),
+        repeating-linear-gradient(90deg, rgba(62, 242, 255, 0.4) 0 1px, transparent 1px 48px),
+        repeating-linear-gradient(0deg, rgba(255, 62, 165, 0.4) 0 1px, transparent 1px 28px);
+    transform: perspective(260px) rotateX(55deg);
+    transform-origin: bottom;
+}
+
+[data-theme="arcade"] .welcome h2::before {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 48px;
+    margin: 0 auto 1.2rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='24' viewBox='0 0 28 24'%3E%3Crect x='4' y='0' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='8' y='0' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='16' y='0' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='20' y='0' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='0' y='4' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='4' y='4' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='8' y='4' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='12' y='4' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='16' y='4' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='20' y='4' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='24' y='4' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='0' y='8' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='4' y='8' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='8' y='8' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='12' y='8' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='16' y='8' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='20' y='8' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='24' y='8' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='4' y='12' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='8' y='12' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='12' y='12' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='16' y='12' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='20' y='12' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='8' y='16' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='12' y='16' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='16' y='16' width='4' height='4' fill='%23ff3ea5'/%3E%3Crect x='12' y='20' width='4' height='4' fill='%23ff3ea5'/%3E%3C/svg%3E") center / contain no-repeat;
+    image-rendering: pixelated;
+}
+
+@keyframes arcade-blink {
+    50% {
+        opacity: 0.35;
+    }
+}
+
+[data-theme="arcade"] .welcome button {
+    animation: arcade-blink 1.1s steps(2) infinite;
+}
+
+[data-theme="arcade"] .welcome button span {
+    font-size: 0;
+}
+
+[data-theme="arcade"] .welcome button span::after {
+    content: 'PRESS START';
+    font-size: 0.6rem;
+}
+
+[data-theme="arcade"] .wishas option {
+    background-color: var(--night);
+}

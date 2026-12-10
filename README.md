@@ -3,7 +3,9 @@
 - **Data Storage**: Uses Google Sheets API for storing and managing invitation data.
 - **Responsive Design**: Optimized for various screen sizes.
 - **Guest List**: Only guests listed in the `guests` sheet of your Google Sheets file can open the invitation.
-- **Themes**: 11 designs (colors, fonts, ornaments and layout), picked with one line in `data.js`. See [Themes](#themes).
+- **Themes**: 19 designs (colors, fonts, ornaments and layout), picked with one line in `data.js`. See [Themes](#themes).
+- **Landing Page**: The home page (`/`) presents the service with all themes, live demos and a WhatsApp order button.
+  See [Landing Page](#landing-page).
 - **Dashboard**: Create and edit invitations for many clients at `/admin`, with photo and music upload. Each client
   gets a link like `/raden-dhanika?to=Budi`. See [Dashboard](#dashboard-multi-client).
 - **Religion Presets**: Greeting, verse, ceremony name and closing text for Islam, Kristen, Katolik, Hindu, Buddha or a
@@ -57,6 +59,14 @@ theme: "batik",
 | `minimal`   | Modern & Minimalist | Sand & charcoal, thin serif type, no ornaments                                           |
 | `filmstrip` | Modern & Playful    | Dark cinema, marquee lights, flip-clock countdown, ticket-style events, film strip gallery |
 | `coquette`  | Playful & Whimsical | Pink gingham, bows, pearl-ring photos, stitched cards, scalloped edges                   |
+| `minang`    | Cultural & Heritage | Red, black & gold, songket pattern, rumah gadang roof, pucuak rabuang border             |
+| `bali`      | Cultural & Heritage | Teak & terracotta, frangipani, palm fronds, candi bentar gate                            |
+| `celestial` | Classic & Elegant   | Midnight sky, stars, moon phases, gold constellations                                    |
+| `watercolor`| Garden & Nature     | Soft watercolor washes and pastel flowers                                                |
+| `mediterranean` | Garden & Nature | Azure tiles, lemons, white arches                                                       |
+| `ocean`     | Garden & Nature     | Sea blue & sand, waves, shells, bubble countdown                                         |
+| `rustic`    | Garden & Nature     | Kraft paper, wood, twine, baby's breath, taped polaroid photos                           |
+| `arcade`    | Playful & Whimsical | Neon pixels, scanlines, synthwave grid, "press start" button                             |
 
 **Preview a theme** without editing `data.js` by adding `&theme=<name>` to the invitation link:
 
@@ -76,8 +86,26 @@ An unknown name falls back to `classic`.
    `@import`.
 3. Prefix every rule with `[data-theme="<name>"]` and override the CSS variables from
    `src/assets/styles/global.css` (`--bg-color`, `--surface`, `--accent`, `--font-body`, `--font-script`, ...).
-4. Only if the theme needs different HTML for a section, add it to `src/themes/registry.js`. The `editorial` and
+   Faster: also import `../_shared/theme-kit.css` and only set its variables (title, photo, button, card, band,
+   ornaments). The list of variables is at the top of that file; `bali` or `ocean` are short examples.
+4. Add the name to `themeNames` in `src/themes/registry.js` and to the list in `src/landing/landing.js`.
+5. Only if the theme needs different HTML for a section, add it to `themeScripts` in `src/themes/registry.js`. The `editorial` and
    `filmstrip` gallery renderer in `src/themes/_shared/gallery-all.js` is an example.
+
+### Optional Sections
+
+Fill these in the dashboard, or add them to `data.js`. A section stays hidden while it has no data.
+
+```javascript
+story: [{ date: "2019", title: "Pertama Bertemu", text: "..." }],     // Kisah Kami timeline
+rundown: [{ time: "08.00", title: "Akad Nikah", text: "Keluarga" }], // Susunan Acara
+stream: { url: "https://youtube.com/...", text: "Saksikan live" },  // Live Streaming button
+video: "https://www.youtube.com/watch?v=...",                        // YouTube video
+coHosts: ["Keluarga Besar Bapak ..."],                               // Turut Mengundang
+giftAddress: { name: "...", phone: "...", address: "..." },          // Kirim Kado, with a copy button
+mapEmbed: false,                                                     // hide the embedded map (shown by default)
+checkin: true,                                                       // QR check-in card, see QR Check-in
+```
 
 ### Religion & Greeting
 
@@ -116,6 +144,30 @@ first event card; the second card always says "Resepsi".
 All presets live in `src/assets/data/greetings.js`. Please check the non-Islamic texts with the couple before
 sending the invitation.
 
+### Landing Page
+
+`/` shows the landing page (`index.html`). Invitations live in `invitation.html` and open at `/<slug>`. Old links
+like `/?to=Nama` still open the `data.js` invitation.
+
+Edit `src/assets/data/site.js`:
+
+- **brand**: name shown in the menu, title and footer.
+- **whatsapp**: order number with country code, without `+` or spaces, e.g. `6281234567890`. While it is empty, the
+  order buttons are hidden.
+- **demoSlug** / **demoGuest**: the theme cards open `/<demoSlug>?to=<demoGuest>&theme=<theme>`. This demo uses the
+  sample couple in `src/assets/data/demo.js` (Arya & Nadia). It needs no Supabase record or Google Sheet: any guest
+  name is accepted and wishes stay in the visitor's browser.
+
+The theme screenshots are in `src/assets/images/themes/<theme>.jpg`. Replace them when you change a theme.
+
+**Run locally** with URL rewrites (uses `serve.json`, same routes as Netlify):
+
+```bash
+npx serve .
+```
+
+Then open `http://localhost:3000` (landing), `http://localhost:3000/admin` and `http://localhost:3000/<slug>?to=Nama`.
+
 ### Dashboard (multi-client)
 
 The dashboard at `/admin` saves each client's invitation in [Supabase](https://supabase.com) (free tier). One deploy
@@ -150,7 +202,8 @@ then serves every client: `https://your-site.netlify.app/<slug>?to=Nama%20Tamu`.
 3. Send each guest their link: `https://your-site.netlify.app/<slug>?to=Nama%20Tamu`.
 
 > **Notes:**
-> - Without URL rewrites (e.g. opening the site locally), use `?id=<slug>` instead of `/<slug>`.
+> - On a server without URL rewrites (e.g. `python3 -m http.server`), use `/invitation.html?id=<slug>` instead of
+>   `/<slug>`.
 > - Deleting an invitation does not delete its uploaded files. Remove them in **Storage > invitations > &lt;slug&gt;**.
 > - Compress photos before uploading. The Supabase free tier includes 1 GB of storage.
 > - Greeting overrides (`greeting`) are not in the form yet. They are kept when you edit an invitation.
@@ -165,7 +218,7 @@ then serves every client: `https://your-site.netlify.app/<slug>?to=Nama%20Tamu`.
    ![Spreadsheet Table](src/assets/images/readme5.png)
    The table consists of (id, name, status, message, date, color)
 
-   Add a second sheet named `guests` for the guest list. Put one guest name per row in **column A**. Row 1 is the header and is ignored. See [Guest List](#guest-list) below.
+   Add a second sheet named `guests` for the guest list. Put one guest name per row in **column A**. Row 1 is the header and is ignored. See [Guest List](#guest-list) below. Column B (`check-in`) is filled with the arrival time when you use [QR Check-in](#qr-check-in).
 
 3. **Add Google Apps Script**:
    - Open the Google Sheets file, go to Extensions > Apps Script, and add the following code:
@@ -193,8 +246,51 @@ then serves every client: `https://your-site.netlify.app/<slug>?to=Nama%20Tamu`.
      return match ? String(match[0]) : null;
    };
 
+   // QR check-in: writes the arrival time in column B of the guests sheet.
+   // Set the PIN in Project Settings > Script Properties > CHECKIN_PIN.
+   const checkIn = (name, pin) => {
+     const expected =
+       PropertiesService.getScriptProperties().getProperty("CHECKIN_PIN");
+     if (!expected || pin !== expected) {
+       return { status: 401, message: "PIN salah" };
+     }
+
+     const sheet =
+       SpreadsheetApp.getActiveSpreadsheet().getSheetByName(GUEST_SHEET_NAME);
+     const rows = sheet.getDataRange().getValues();
+     const index = rows.findIndex(
+       ([guest], i) => i > 0 && guest && normalize(guest) === normalize(name),
+     );
+     if (index < 0) return { status: 404, message: "Tamu tidak terdaftar" };
+
+     const timeZone = Session.getScriptTimeZone();
+     const [guest, arrived] = rows[index];
+     if (arrived) {
+       const checkedInAt =
+         arrived instanceof Date
+           ? Utilities.formatDate(arrived, timeZone, "HH:mm")
+           : String(arrived);
+       return { status: 200, guest: String(guest), checkedInAt, already: true };
+     }
+
+     const now = new Date();
+     sheet.getRange(index + 1, 2).setValue(now);
+     return {
+       status: 200,
+       guest: String(guest),
+       checkedInAt: Utilities.formatDate(now, timeZone, "HH:mm"),
+       already: false,
+     };
+   };
+
    const doGet = (e) => {
      try {
+       if ("checkin" in e.parameter) {
+         return ContentService.createTextOutput(
+           JSON.stringify(checkIn(e.parameter.checkin, e.parameter.pin)),
+         ).setMimeType(ContentService.MimeType.JSON);
+       }
+
        if ("to" in e.parameter) {
          const response = {
            status: 200,
@@ -313,6 +409,20 @@ Only invited guests can open the invitation. If a visitor changes the name in th
    Matching ignores upper/lower case and extra spaces, so `?to=budi  santoso` also works. The name shown on the invitation and pre-filled in the wishes form is taken from the sheet.
 
 3. **Add guests any time.** Changes in the sheet go live immediately, with no redeploy. To let your partner or family add their own guests, share the spreadsheet with them as **Editor**.
+
+### QR Check-in
+
+Turn on **Check-in Tamu** in the dashboard (or `checkin: true` in `data.js`). Each guest then sees a QR code in their
+invitation. At the venue, the reception desk scans it with the phone camera. It opens `/checkin.html`, which saves the
+arrival time in column B of the `guests` sheet and shows "Selamat datang, <name>". Scanning twice shows the first
+check-in time. Guests without a QR can be checked in by typing their name on the same page.
+
+1. Update the client's Apps Script with the code above (it adds `checkIn`), then **Deploy > Manage deployments >
+   edit > New version**.
+2. In Apps Script, go to **Project Settings > Script Properties > Add script property**. Name: `CHECKIN_PIN`, value:
+   any PIN for the reception desk. Without it, every check-in is refused.
+3. On the reception phone, scan the first QR (or open `/checkin.html?id=<slug>`) and enter the PIN once. The phone
+   remembers it.
 
 > **Note:** The guest list stays private. The site only asks the Apps Script whether one name is invited. Anyone who knows an invited guest's name can still open that guest's invitation.
 
