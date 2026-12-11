@@ -47,7 +47,7 @@
       <form id="invitation-form">
         <fieldset class="card">
           <legend>Umum</legend>
-          <label>Slug (link undangan)
+          <label class="wide">Slug (link undangan)
             <input name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="raden-dhanika" />
             <small>Huruf kecil, angka dan tanda minus. Link: /slug?to=Nama%20Tamu</small>
           </label>
@@ -82,14 +82,14 @@
           <div class="media"><img data-preview="couple" alt="" /><label>Foto <input type="file" accept="image/*" data-media="couple" /></label></div>
         </fieldset>
 
-        <fieldset class="card">
+        <fieldset class="card three">
           <legend>Akad / Pemberkatan</legend>
           <label>Tanggal <input type="date" name="marriage.date" required /></label>
           <label>Mulai <input type="time" name="marriage.start" required /></label>
           <label>Selesai <input name="marriage.finish" placeholder="Selesai" /></label>
         </fieldset>
 
-        <fieldset class="card">
+        <fieldset class="card three">
           <legend>Resepsi</legend>
           <label>Tanggal <input type="date" name="reception.date" required /></label>
           <label>Mulai <input type="time" name="reception.start" required /></label>

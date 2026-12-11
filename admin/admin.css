@@ -47,6 +47,14 @@ section {
     gap: 0.6rem;
 }
 
+#editor .bar {
+    justify-content: flex-start;
+}
+
+#open-link {
+    margin-left: auto;
+}
+
 label {
     display: grid;
     gap: 0.3rem;
@@ -71,7 +79,8 @@ input[type="file"] {
     padding: 0.4rem;
 }
 
-input:invalid:not(:placeholder-shown) {
+input:user-invalid,
+textarea:user-invalid {
     border-color: #dc2626;
 }
 
@@ -146,8 +155,12 @@ th {
 
 fieldset {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
+}
+
+fieldset.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 legend {
@@ -177,7 +190,11 @@ legend {
 }
 
 .media img:not([src]), .media img[src=""] {
-    visibility: hidden;
+    border: 1px dashed #d1d5db;
+}
+
+.media label {
+    flex: 1;
 }
 
 .gallery {
@@ -247,8 +264,24 @@ label.check input {
 }
 
 @media (max-width: 640px) {
+    fieldset, fieldset.three {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
     .bank-row, .row {
         grid-template-columns: 1fr 1fr;
+    }
+
+    .row input[data-field="text"], .bank-row input[type="file"] {
+        grid-column: 1 / -1;
+    }
+
+    .bank-row {
+        grid-auto-flow: dense;
+    }
+
+    .bank-row button, .row button {
+        justify-self: end;
     }
 
     table thead {
