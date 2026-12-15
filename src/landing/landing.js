@@ -4,6 +4,7 @@ const themes = [
     {name: 'batik', title: 'Batik Nusantara', category: 'Budaya', text: 'Sogan, marun dan emas dengan motif kawung dan gunungan.'},
     {name: 'islamic', title: 'Islamic Geometric', category: 'Budaya', text: 'Hijau zamrud dan emas, bintang delapan dan lengkung masjid.'},
     {name: 'peranakan', title: 'Peranakan', category: 'Budaya', text: 'Merah dan emas, 囍, lampion dan pintu bulan.'},
+    {name: 'encim', title: 'Kebaya Encim', category: 'Budaya', text: 'Ubin Peranakan pastel, bunga lukis, payung dan burung kolibri.'},
     {name: 'minang', title: 'Minang Songket', category: 'Budaya', text: 'Merah, hitam dan emas dengan atap gonjong dan pucuak rabuang.'},
     {name: 'bali', title: 'Bali Tropis', category: 'Budaya', text: 'Kayu jati dan terakota, bunga kamboja dan candi bentar.'},
     {name: 'deco', title: 'Art Deco', category: 'Elegan', text: 'Hitam dan emas ala Gatsby dengan bingkai bertingkat.'},
@@ -19,6 +20,7 @@ const themes = [
     {name: 'minimal', title: 'Minimal Luxury', category: 'Modern', text: 'Pasir dan arang, huruf tipis, banyak ruang kosong.'},
     {name: 'filmstrip', title: 'Film Strip', category: 'Modern', text: 'Bioskop dengan lampu marquee dan tiket acara.'},
     {name: 'coquette', title: 'Coquette', category: 'Ceria', text: 'Gingham pink, pita dan mutiara.'},
+    {name: 'doodle', title: 'Doodle Love', category: 'Ceria', text: 'Krem dan marun dengan gambar garis tangan dan foto polaroid.'},
     {name: 'arcade', title: 'Retro Arcade', category: 'Ceria', text: 'Piksel neon, garis scan dan tombol press start.'},
 ];
 

@@ -1,0 +1,323 @@
+/* Doodle Love (Playful & Whimsical): cream paper, maroon hand-drawn line art, handwritten type, polaroid photos. */
+@import url('../_shared/flat-layout.css');
+@import url('../_shared/theme-kit.css');
+@import url('../_shared/phone-column.css');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Kaushan+Script&display=swap');
+
+[data-theme="doodle"] {
+    --cream: #fbf3e3;
+    --paper: #fdf8ee;
+    --maroon: #820e03;
+    --rose: #c98b84;
+
+    --primary-font-color: var(--maroon);
+    --bg-color: var(--cream);
+    --surface: var(--paper);
+    --accent: var(--maroon);
+    --on-accent: var(--cream);
+    --muted: var(--rose);
+    --welcome-bg: var(--cream);
+    --welcome-color: var(--maroon);
+    --font-body: 'Caveat', cursive;
+    --font-script: 'Kaushan Script', cursive;
+
+    --title-size: 2.4rem;
+    --title-color: var(--maroon);
+    --title-ornament: url('../doodle/img/solid-heart.webp');
+    --title-ornament-display: block;
+    --label-font: 'Kaushan Script', cursive;
+    --label-size: 0.95rem;
+    --label-color: var(--maroon);
+    --photo-w: 11rem;
+    --photo-h: 15rem;
+    --photo-radius: 50%;
+    --photo-bg: var(--paper);
+    --name-size: 2rem;
+    --name-color: var(--maroon);
+    --button-bg: var(--maroon);
+    --button-color: var(--cream);
+    --button-radius: 3px;
+    --button-font: 'Caveat', cursive;
+    --button-size: 1.15rem;
+    --button-spacing: 0.06em;
+    --welcome-button-bg: var(--maroon);
+    --welcome-button-color: var(--cream);
+    --welcome-button-border: none;
+    --corner-ornament: url('../doodle/img/four-point-sparkles.webp');
+    --corner-display: block;
+    --corner-size: 4.5rem;
+    --count-bg: transparent;
+    --count-border: none;
+    --count-color: var(--maroon);
+    --count-font: 'Kaushan Script', cursive;
+    --band-bg: var(--cream);
+    --band-color: var(--maroon);
+    --band-title: var(--maroon);
+    --band-accent: var(--maroon);
+    --card-bg: transparent;
+    --card-border: none;
+    --card-shadow: none;
+    --image-radius: 2px;
+    --input-border: var(--rose);
+    --input-radius: 3px;
+    --input-bg: var(--paper);
+    --footer-bg: var(--cream);
+    --footer-color: var(--maroon);
+    --footer-title: var(--maroon);
+    --nav-bg: var(--paper);
+    --nav-border: 1px solid var(--rose);
+    --column-left: calc(100% - var(--column-w));
+    --column-side: var(--cream);
+}
+
+[data-theme="doodle"] {
+    font-size: 112%;
+}
+
+[data-theme="doodle"] body {
+    font-size: 1.1rem;
+}
+
+[data-theme="doodle"] .welcome {
+    justify-content: flex-start;
+    padding-top: 3rem;
+}
+
+[data-theme="doodle"] .welcome::before {
+    display: none;
+}
+
+/* cover: hand-lettered title and the couple drawing in place of the photo */
+[data-theme="doodle"] .welcome h2 {
+    position: relative;
+    font-size: 2rem;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    transform: rotate(-3deg);
+}
+
+[data-theme="doodle"] .welcome h2::before {
+    position: absolute;
+    top: -2.9rem;
+    left: -1.2rem;
+    display: block;
+    width: 3.4rem;
+    height: 3.4rem;
+    margin: 0;
+    background: url('img/diamond-ring.webp') center / contain no-repeat;
+    content: '';
+    transform: rotate(-12deg);
+}
+
+[data-theme="doodle"] .welcome figure {
+    margin: 0.6rem 0 0;
+}
+
+[data-theme="doodle"] .welcome figure img {
+    display: none;
+}
+
+[data-theme="doodle"] .welcome figure::before {
+    display: block;
+    width: 15rem;
+    height: 18.75rem;
+    max-height: 42vh;
+    background: url('img/couple-holding-signs.webp') center / contain no-repeat;
+    content: '';
+}
+
+[data-theme="doodle"] .welcome figure figcaption {
+    font-size: 1.6rem;
+    margin-top: 0.4rem;
+}
+
+[data-theme="doodle"] .welcome p {
+    font-size: 1.1rem;
+}
+
+[data-theme="doodle"] .welcome p span {
+    font-size: 1.6rem;
+}
+
+/* home: the couple photo as a tilted polaroid */
+[data-theme="doodle"] .home figure img {
+    width: 13rem;
+    height: 15rem;
+    padding: 0.7rem 0.7rem 2.6rem;
+    border-radius: 2px;
+    background-color: #fff;
+    box-shadow: 0 10px 24px rgba(130, 14, 3, 0.18);
+    transform: rotate(-4deg);
+}
+
+[data-theme="doodle"] .home .home-time div p {
+    font-size: 1.8rem;
+}
+
+[data-theme="doodle"] .home .home-time div p span {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+}
+
+/* bride: oval photos inside a scalloped frame with a bow */
+[data-theme="doodle"] .bride .bride_couple li figure {
+    position: relative;
+    padding-top: 3.2rem;
+}
+
+[data-theme="doodle"] .bride .bride_couple li figure::before {
+    position: absolute;
+    top: 0.2rem;
+    left: 50%;
+    width: 13.6rem;
+    height: 19.9rem;
+    background: url('img/scalloped-bow-frame.webp') center / contain no-repeat;
+    content: '';
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+[data-theme="doodle"] .bride .bride_couple li figure figcaption {
+    margin-top: 2.8rem;
+}
+
+[data-theme="doodle"] .bride .bride_couple span {
+    font-family: var(--font-script);
+    font-size: 2.4rem;
+    color: var(--maroon);
+}
+
+/* verse with two hands tied by a heart string */
+[data-theme="doodle"] .hadist {
+    padding-bottom: 12rem;
+    font-style: italic;
+}
+
+[data-theme="doodle"] .hadist::before {
+    display: none;
+}
+
+[data-theme="doodle"] .hadist::after {
+    display: block;
+    height: 10rem;
+    background: url('img/heart-string-hands.webp') center bottom / contain no-repeat;
+}
+
+/* events: candles over the ceremony, dinner table over the reception */
+[data-theme="doodle"] .time div:nth-of-type(1) div::before {
+    position: static;
+    display: block;
+    width: 5rem;
+    height: 7.5rem;
+    margin: 0 auto 0.6rem;
+    background: url('img/vintage-candles.webp') center / contain no-repeat;
+}
+
+[data-theme="doodle"] .time div:nth-of-type(1) div:nth-of-type(2)::before {
+    background-image: url('img/romantic-dinner-table.webp');
+}
+
+[data-theme="doodle"] .time div:nth-of-type(1) div::after {
+    display: none;
+}
+
+/* gallery: polaroid frames */
+[data-theme="doodle"] .galeri .container figure img,
+[data-theme="doodle"] .galeri div:nth-of-type(2) > div img {
+    padding: 0.5rem 0.5rem 1.8rem;
+    background-color: #fff;
+    box-shadow: 0 8px 20px rgba(130, 14, 3, 0.15);
+}
+
+[data-theme="doodle"] .galeri div:nth-of-type(2) {
+    background-color: var(--cream);
+}
+
+/* wishes */
+[data-theme="doodle"] .wishas div:nth-of-type(2) > form button {
+    width: 100%;
+}
+
+[data-theme="doodle"] .wishas div:nth-of-type(2) > form input,
+[data-theme="doodle"] .wishas div:nth-of-type(2) > form select,
+[data-theme="doodle"] .wishas div:nth-of-type(2) > form textarea {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    color: var(--maroon);
+}
+
+/* love story: bridal shoes at the end */
+[data-theme="doodle"] .story {
+    padding-bottom: 9rem;
+    background: url('img/bridal-shoes-with-bows.webp') right 1.4rem bottom 1.4rem / 6rem auto no-repeat;
+}
+
+/* footer: polaroid camera on top */
+[data-theme="doodle"] footer {
+    padding-top: 13rem;
+}
+
+[data-theme="doodle"] footer::before {
+    top: 3rem;
+    left: 50%;
+    right: auto;
+    display: block;
+    width: 11rem;
+    height: 8.25rem;
+    background: url('img/polaroid.webp') center / contain no-repeat;
+    transform: translateX(-50%);
+}
+
+[data-theme="doodle"] footer h2 {
+    font-family: var(--font-script);
+}
+
+/* desktop: photo panel with the names next to the invitation column */
+.cover-panel {
+    display: none;
+}
+
+@media screen and (min-width: 769px) {
+    [data-theme="doodle"] .cover-panel {
+        position: fixed;
+        top: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: calc(100% - var(--column-w));
+        height: 100vh;
+        padding: 0 clamp(1.5rem, 5vw, 5rem);
+        background: var(--cream) center / cover no-repeat;
+        color: var(--maroon);
+    }
+
+    [data-theme="doodle"] .cover-panel::before {
+        position: absolute;
+        inset: 0;
+        background: rgba(251, 243, 227, 0.72);
+        content: '';
+    }
+
+    [data-theme="doodle"] .cover-panel > * {
+        position: relative;
+    }
+
+    [data-theme="doodle"] .cover-panel h2 {
+        font-family: var(--font-script);
+        font-size: 1rem;
+        font-weight: 400;
+    }
+
+    [data-theme="doodle"] .cover-panel p:first-of-type {
+        font-family: var(--font-script);
+        font-size: clamp(2.6rem, 5vw, 4.4rem);
+        line-height: 1.1;
+        margin: 0.4rem 0 1rem;
+    }
+
+    [data-theme="doodle"] .cover-panel p:last-of-type {
+        font-family: var(--font-script);
+        font-size: 1rem;
+    }
+}

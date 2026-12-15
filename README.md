@@ -3,7 +3,7 @@
 - **Data Storage**: Uses Google Sheets API for storing and managing invitation data.
 - **Responsive Design**: Optimized for various screen sizes.
 - **Guest List**: Only guests listed in the `guests` sheet of your Google Sheets file can open the invitation.
-- **Themes**: 19 designs (colors, fonts, ornaments and layout), picked with one line in `data.js`. See [Themes](#themes).
+- **Themes**: 21 designs (colors, fonts, ornaments and layout), picked with one line in `data.js`. See [Themes](#themes).
 - **Landing Page**: The home page (`/`) presents the service with all themes, live demos and a WhatsApp order button.
   See [Landing Page](#landing-page).
 - **Dashboard**: Create and edit invitations for many clients at `/admin`, with photo and music upload. Each client
@@ -59,6 +59,7 @@ theme: "batik",
 | `minimal`   | Modern & Minimalist | Sand & charcoal, thin serif type, no ornaments                                           |
 | `filmstrip` | Modern & Playful    | Dark cinema, marquee lights, flip-clock countdown, ticket-style events, film strip gallery |
 | `coquette`  | Playful & Whimsical | Pink gingham, bows, pearl-ring photos, stitched cards, scalloped edges                   |
+| `encim`     | Cultural & Heritage | Pastel Peranakan tiles, painted florals, parasols, hummingbirds, envelope cover button   |
 | `minang`    | Cultural & Heritage | Red, black & gold, songket pattern, rumah gadang roof, pucuak rabuang border             |
 | `bali`      | Cultural & Heritage | Teak & terracotta, frangipani, palm fronds, candi bentar gate                            |
 | `celestial` | Classic & Elegant   | Midnight sky, stars, moon phases, gold constellations                                    |
@@ -66,6 +67,7 @@ theme: "batik",
 | `mediterranean` | Garden & Nature | Azure tiles, lemons, white arches                                                       |
 | `ocean`     | Garden & Nature     | Sea blue & sand, waves, shells, bubble countdown                                         |
 | `rustic`    | Garden & Nature     | Kraft paper, wood, twine, baby's breath, taped polaroid photos                           |
+| `doodle`    | Playful & Whimsical | Cream & maroon, hand-drawn line art, handwritten type, scalloped bow frames, polaroids   |
 | `arcade`    | Playful & Whimsical | Neon pixels, scanlines, synthwave grid, "press start" button                             |
 
 **Preview a theme** without editing `data.js` by adding `&theme=<name>` to the invitation link:
@@ -88,6 +90,8 @@ An unknown name falls back to `classic`.
    `src/assets/styles/global.css` (`--bg-color`, `--surface`, `--accent`, `--font-body`, `--font-script`, ...).
    Faster: also import `../_shared/theme-kit.css` and only set its variables (title, photo, button, card, band,
    ornaments). The list of variables is at the top of that file; `bali` or `ocean` are short examples.
+   To show the invitation as a phone-width column on desktop, also import `../_shared/phone-column.css` (see
+   `encim` and `doodle`).
 4. Add the name to `themeNames` in `src/themes/registry.js` and to the list in `src/landing/landing.js`.
 5. Only if the theme needs different HTML for a section, add it to `themeScripts` in `src/themes/registry.js`. The `editorial` and
    `filmstrip` gallery renderer in `src/themes/_shared/gallery-all.js` is an example.
